@@ -31,10 +31,10 @@ export default function HomePage() {
           >
             <a
               href="#top"
-              className="inline-flex items-center gap-2 text-[20px] font-black uppercase tracking-[0.06em] text-[#f7ede4]"
+              aria-label="Armia Systems home"
+              className="inline-flex items-center"
             >
-              <span className="inline-block h-2.5 w-2.5 bg-[#ff6400]" aria-hidden="true" />
-              <span>ARMIA</span>
+              <img src="/logo.svg" alt="Armia Systems" className="h-14 w-auto md:h-16" />
             </a>
 
             <div className="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#d6cac0] md:flex">
@@ -56,13 +56,13 @@ export default function HomePage() {
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 py-16 md:px-12">
             <Reveal delay={60}>
               <div className="mono-tag mb-4 text-[#ff6400]">[01] ARMIA SYSTEMS_</div>
-              <h1 className="max-w-[14ch] text-[clamp(40px,7vw,92px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4]">
+              <h1 className="max-w-[14ch] text-[clamp(40px,7vw,92px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4] [text-shadow:0_2px_40px_rgba(0,0,0,0.65)]">
                 Engineering Growth, Not Complexity.
               </h1>
             </Reveal>
 
             <Reveal delay={160}>
-              <p className="mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
+              <p className="mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0] [text-shadow:0_1px_24px_rgba(0,0,0,0.65)]">
                 Full-cycle web &amp; mobile software development, dedicated engineering teams, and
                 24/7 cloud infrastructure support — from Chicago to Kochi since 2003.
               </p>
@@ -87,6 +87,22 @@ export default function HomePage() {
             </Reveal>
           </div>
 
+          {/* TODO: Replace placeholder slots with owner-supplied logo files in public/awards/ */}
+          <Reveal delay={300} className="mx-auto w-full max-w-[1440px] px-6 pb-8 text-center md:px-12">
+            <div className="mono-tag mb-4 text-[#9e9289]">Awards &amp; recognition</div>
+            <div className="mx-auto grid max-w-[420px] grid-cols-2 items-center justify-items-center gap-4 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-x-10 sm:gap-y-4">
+              {[0, 1, 2, 3].map((slot) => (
+                <div
+                  key={slot}
+                  aria-hidden="true"
+                  className="flex h-11 w-28 items-center justify-center rounded border border-dashed border-white/25 bg-white/[0.03] text-[11px] font-medium uppercase tracking-[0.08em] text-[#9e9289] opacity-70 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
+                >
+                  Logo
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
           <Reveal delay={340} className="border-t border-white/10 bg-[#0a0a0a]/75">
             <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-6 py-5 md:px-12">
               <span className="mono-tag text-[#9e9289]">Trusted by</span>
@@ -102,12 +118,12 @@ export default function HomePage() {
         {/* [02] WHO WE ARE (Cream #f2efe9) */}
         <section
           id="who-we-are"
-          className="bg-[#f2efe9]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
               <div className="mono-tag mb-4 text-[#0a0a0a]/70">[02] WHO WE ARE_</div>
-              <h2 className="max-w-[20ch] text-[clamp(30px,5vw,60px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+              <h2 className="max-w-[20ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                 We build software systems that let teams scale faster.
               </h2>
             </Reveal>
@@ -163,7 +179,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
               <div className="mono-tag mb-4 text-[#ff6400]">[03] WHAT WE OFFER_</div>
-              <h2 className="max-w-[18ch] text-[clamp(30px,5vw,60px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+              <h2 className="max-w-[18ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                 The services that power digital products.
               </h2>
             </Reveal>
@@ -224,7 +240,7 @@ export default function HomePage() {
         {/* [04] HOW IT WORKS (Cream #f2efe9) */}
         <section
           id="how-it-works"
-          className="bg-[#f2efe9]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <div className="grid gap-8 md:grid-cols-12">
@@ -298,14 +314,14 @@ export default function HomePage() {
         {/* [05] SOLUTIONS & DIVISIONS (Cream #ebe7df) */}
         <section
           id="solutions"
-          className="border-t border-[#0a0a0a]/10 bg-[#ebe7df]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="border-t border-[#0a0a0a]/10 bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <div className="mono-tag mb-3 text-[#0a0a0a]/70">[05] SOLUTIONS &amp; PRODUCTS_</div>
-                  <h2 className="text-[clamp(30px,5vw,56px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                  <h2 className="text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                     Platforms &amp; Divisions.
                   </h2>
                 </div>
@@ -344,13 +360,14 @@ export default function HomePage() {
         {/* [13] FOOTER (Cream #f2efe9 with giant ARMIA* wordmark) */}
         <footer
           id="footer"
-          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9]/85 pt-16 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:pt-20 overflow-hidden"
+          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9]/70 pt-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:pt-28 overflow-hidden"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             {/* Top row: newsletter + contact */}
             <div className="grid gap-12 border-b border-[#0a0a0a]/15 pb-14 md:grid-cols-12">
               <div className="md:col-span-4">
-                <div className="mono-tag mb-3 text-[#0a0a0a]/70">[13] FOOTER_</div>
+                <div className="mono-tag mb-4 text-[#0a0a0a]/70">[13] FOOTER_</div>
+                <img src="/logo.svg" alt="Armia Systems" className="mb-4 h-12 w-auto md:h-14" />
                 <h3 className="text-[22px] font-black uppercase tracking-[-0.02em]">
                   Start a Conversation
                 </h3>
