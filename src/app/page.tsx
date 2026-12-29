@@ -1,4 +1,4 @@
-import { TrustField } from "@/components/TrustField";
+import { PlanetCanvas } from "@/components/PlanetCanvas";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <TrustField />
+      <PlanetCanvas />
 
       <div id="top" className="relative z-10">
         {/* HERO (dark with TrustField behind it) */}
@@ -102,7 +102,7 @@ export default function HomePage() {
         {/* [02] WHO WE ARE (Cream #f2efe9) */}
         <section
           id="who-we-are"
-          className="bg-[#f2efe9] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
+          className="bg-[#f2efe9]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
@@ -158,7 +158,7 @@ export default function HomePage() {
         {/* [03] WHAT WE OFFER (Black #0a0a0a) */}
         <section
           id="services"
-          className="bg-[#0a0a0a] py-20 text-[#f7ede4] arch-grid-dark md:py-28"
+          className="bg-[#0a0a0a]/78 py-20 text-[#f7ede4] arch-grid-dark backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
@@ -224,7 +224,7 @@ export default function HomePage() {
         {/* [04] HOW IT WORKS (Cream #f2efe9) */}
         <section
           id="how-it-works"
-          className="bg-[#f2efe9] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
+          className="bg-[#f2efe9]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <div className="grid gap-8 md:grid-cols-12">
@@ -298,7 +298,7 @@ export default function HomePage() {
         {/* [05] SOLUTIONS & DIVISIONS (Cream #ebe7df) */}
         <section
           id="solutions"
-          className="border-t border-[#0a0a0a]/10 bg-[#ebe7df] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
+          className="border-t border-[#0a0a0a]/10 bg-[#ebe7df]/80 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
@@ -344,7 +344,7 @@ export default function HomePage() {
         {/* [13] FOOTER (Cream #f2efe9 with giant ARMIA* wordmark) */}
         <footer
           id="footer"
-          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9] pt-16 text-[#0a0a0a] arch-grid-light md:pt-20"
+          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9]/85 pt-16 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:pt-20 overflow-hidden"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             {/* Top row: newsletter + contact */}
@@ -439,7 +439,7 @@ export default function HomePage() {
 
             {/* Giant ARMIA* wordmark */}
             <div className="flex flex-col items-start justify-between gap-6 border-t border-[#0a0a0a]/10 pb-8 pt-6 md:flex-row md:items-end">
-              <div className="text-[clamp(72px,18vw,220px)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0a0a0a] select-none">
+              <div className="text-[clamp(56px,16vw,210px)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0a0a0a] select-none">
                 ARMIA<span className="text-[#ff6400]">*</span>
               </div>
               <p className="max-w-[300px] text-[11px] leading-[1.5] text-[#0a0a0a]/60">
