@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #080706;
+  --color-bg-2: #110e0c;
+  --color-ink: #f7f5f3;
+  --color-muted: #b0a8a1;
+  --color-muted-2: #7d746d;
+  --color-accent: #ff6400;
+  --color-accent-2: #e04d00;
+  --color-accent-ink: #140902;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+:root {
+  --line: rgba(255, 140, 70, 0.12);
+  --line-strong: rgba(255, 140, 70, 0.24);
+  --glass: rgba(22, 16, 12, 0.58);
+  --glass-2: rgba(28, 20, 14, 0.68);
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.75);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Staggered scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+  transition-delay: var(--rd, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Glassmorphism & gradient utilities */
+.hero-scrim {
+  background: radial-gradient(
+    125% 62% at 50% -10%,
+    rgba(8, 7, 6, 0.84) 0%,
+    rgba(8, 7, 6, 0.3) 44%,
+    transparent 68%
+  );
+}
+
+.glass-card {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 0% 0%, rgba(255, 100, 0, 0.1), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.glass-card:hover {
+  border-color: var(--line-strong);
+  background: var(--glass-2);
+}
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-panel {
+  position: relative;
+  background: var(--glass-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dashboard-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255, 100, 0, 0.4), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cta-glow {
+  background: radial-gradient(
+      120% 140% at 50% 0%,
+      rgba(255, 100, 0, 0.14),
+      transparent 55%
+    ),
+    var(--glass-2);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--color-accent), var(--color-accent-2));
+  box-shadow: 0 10px 30px -8px rgba(255, 100, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 38px -8px rgba(255, 100, 0, 0.72);
+}
+
+/* Dashboard animations */
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--w, 0%);
+  }
+}
+.dash-live-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+.dash-bar {
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.in .dash-bar {
+  animation: grow 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--bd, 0ms);
+}
+.dash-fill {
+  width: 0;
+}
+.in .dash-fill {
+  animation: fill 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .dash-bar {
+    transform: scaleY(1) !important;
+    animation: none !important;
+  }
+  .dash-fill {
+    width: var(--w, 0%) !important;
+    animation: none !important;
+  }
+  .dash-live-dot {
+    animation: none !important;
+  }
+}
