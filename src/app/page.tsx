@@ -1,37 +1,18 @@
-import { PlanetCanvas } from "@/components/PlanetCanvas";
+import { TrustField } from "@/components/TrustField";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
 import {
   NAV_LINKS,
   CLIENT_LOGOS,
-  SERVICES,
-  DASH_BARS,
-  DASH_ROWS,
   STATS,
-  FOOTER_COLS,
+  DETAILED_SERVICES,
+  PROCESS_STEPS,
+  POST_LAUNCH,
+  SOLUTIONS,
+  OFFICES,
+  FOOTER_NAV,
 } from "@/lib/site-data";
-
-const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-full border text-[15px] font-semibold whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5";
-const btnPrimary = `${btnBase} btn-primary border-transparent px-[22px] py-[13px] text-accent-ink`;
-const btnOutline = `${btnBase} border-[var(--line-strong)] bg-white/[0.04] px-[22px] py-[13px] text-ink backdrop-blur-[10px] hover:bg-white/[0.09]`;
-const btnGhost =
-  "inline-flex items-center rounded-full border border-[var(--line-strong)] bg-white/[0.05] px-[18px] py-[9px] text-[15px] font-semibold text-ink whitespace-nowrap transition-colors hover:bg-white/10";
-
-function Brand() {
-  return (
-    <a
-      href="#top"
-      className="inline-flex items-center gap-[9px] text-[19px] font-extrabold uppercase tracking-[0.16em] text-ink"
-    >
-      <span className="-translate-y-px text-[14px] leading-none text-accent" aria-hidden="true">
-        ▲
-      </span>
-      <span>Armia</span>
-    </a>
-  );
-}
 
 export default function HomePage() {
   const year = new Date().getFullYear();
@@ -39,283 +20,434 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <PlanetCanvas />
+      <TrustField />
 
       <div id="top" className="relative z-10">
-        {/* HERO */}
-        <header className="hero-scrim relative flex min-h-screen flex-col">
+        {/* HERO (dark with TrustField behind it) */}
+        <header className="relative flex min-h-screen flex-col justify-between bg-[#0a0a0a]/60 arch-grid-dark">
           <nav
             aria-label="Primary"
-            className="mx-auto flex w-full max-w-[1180px] items-center justify-between gap-5 px-5 py-[18px] md:px-6 md:py-[22px]"
+            className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-6 py-6 md:px-12"
           >
-            <Brand />
-            <div className="hidden items-center gap-[30px] text-[14.5px] font-medium text-muted md:flex">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 text-[20px] font-black uppercase tracking-[0.06em] text-[#f7ede4]"
+            >
+              <span className="inline-block h-2.5 w-2.5 bg-[#ff6400]" aria-hidden="true" />
+              <span>ARMIA</span>
+            </a>
+
+            <div className="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#d6cac0] md:flex">
               {NAV_LINKS.map((link) => (
-                <a key={link.label} href={link.href} className="transition-colors hover:text-ink">
+                <a key={link.label} href={link.href} className="transition-colors hover:text-[#ff6400]">
                   {link.label}
                 </a>
               ))}
             </div>
-            <a href="#cta" className={btnGhost}>
+
+            <a
+              href="#footer"
+              className="inline-flex items-center gap-2 border border-[#ff6400] bg-[#ff6400] px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
+            >
               Start a Project
             </a>
           </nav>
 
-          <div className="flex flex-1 -translate-y-[10vh] flex-col items-center justify-center px-6 text-center">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 py-16 md:px-12">
             <Reveal delay={60}>
-              <h1 className="max-w-[15ch] text-[clamp(34px,5.2vw,62px)] font-extrabold leading-[1.04] tracking-[-0.03em] [text-shadow:0_2px_50px_rgba(0,0,0,0.55)]">
-                Engineering Growth,
-                <br />
-                Not{" "}
-                <em className="not-italic bg-gradient-to-b from-accent to-accent-2 bg-clip-text text-transparent">
-                  Complexity
-                </em>
+              <div className="mono-tag mb-4 text-[#ff6400]">[01] ARMIA SYSTEMS_</div>
+              <h1 className="max-w-[14ch] text-[clamp(40px,7vw,92px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4]">
+                Engineering Growth, Not Complexity.
               </h1>
             </Reveal>
 
-            <Reveal delay={180}>
-              <p className="mt-6 max-w-[560px] text-[clamp(16px,2vw,19px)] leading-[1.6] text-muted [text-shadow:0_1px_24px_rgba(0,0,0,0.55)]">
-                Armia Systems delivers full-cycle web and mobile software, dedicated engineering
-                teams, and 24/7 cloud infrastructure support — from Chicago to Kochi.
+            <Reveal delay={160}>
+              <p className="mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
+                Full-cycle web &amp; mobile software development, dedicated engineering teams, and
+                24/7 cloud infrastructure support — from Chicago to Kochi since 2003.
               </p>
             </Reveal>
 
-            <Reveal delay={300}>
-              <div className="mt-[38px] flex flex-wrap items-center justify-center gap-[14px]">
-                <a href="#cta" className={`${btnPrimary} w-full sm:w-auto`}>
+            <Reveal delay={260}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#footer"
+                  className="inline-flex items-center gap-2 bg-[#ff6400] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
+                >
                   Start Your Project
-                  <Icon name="arrow" className="h-[17px] w-[17px]" />
+                  <Icon name="arrow" className="h-4 w-4" />
                 </a>
-                <a href="mailto:info@armia.com" className={`${btnOutline} w-full sm:w-auto`}>
+                <a
+                  href={`mailto:${OFFICES.email}`}
+                  className="inline-flex items-center gap-2 border border-white/25 bg-[#0a0a0a]/60 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#f7ede4] transition-colors hover:border-[#ff6400] hover:text-[#ff6400]"
+                >
                   Book a Consultation
                 </a>
               </div>
             </Reveal>
           </div>
 
-          <Reveal delay={420} className="px-6 pb-[clamp(36px,6vw,64px)] text-center">
-            <div className="mb-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-2">
-              Trusted by global brands &amp; high-growth startups
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-[clamp(18px,5vw,56px)]">
-              {CLIENT_LOGOS.map((name) => (
-                <span
-                  key={name}
-                  className="select-none text-[15px] font-bold tracking-[0.04em] text-muted-2 opacity-80 transition hover:text-ink hover:opacity-100 sm:text-[17px]"
-                >
-                  {name}
-                </span>
-              ))}
+          <Reveal delay={340} className="border-t border-white/10 bg-[#0a0a0a]/75">
+            <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-6 py-5 md:px-12">
+              <span className="mono-tag text-[#9e9289]">Trusted by</span>
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-2 text-[14px] font-bold uppercase tracking-[0.12em] text-[#d6cac0]/80">
+                {CLIENT_LOGOS.map((logo) => (
+                  <span key={logo}>{logo}</span>
+                ))}
+              </div>
             </div>
           </Reveal>
         </header>
 
-        {/* SERVICES */}
+        {/* [02] WHO WE ARE (Cream #f2efe9) */}
         <section
-          id="services"
-          className="relative z-10 mx-auto max-w-[1180px] px-5 py-[clamp(64px,16vw,110px)] md:px-6 md:py-[clamp(80px,12vw,160px)]"
+          id="who-we-are"
+          className="bg-[#f2efe9] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
         >
-          <div className="mx-auto mb-[clamp(48px,6vw,80px)] max-w-[680px] text-center">
+          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
-              <span className="mb-[18px] inline-block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
-                What we build
-              </span>
-            </Reveal>
-            <Reveal delay={80}>
-              <h2 className="text-[clamp(30px,4.4vw,50px)] font-extrabold leading-[1.05] tracking-[-0.02em] [text-shadow:0_2px_40px_rgba(0,0,0,0.6)]">
-                End-to-end engineering for modern digital businesses
+              <div className="mono-tag mb-4 text-[#0a0a0a]/70">[02] WHO WE ARE_</div>
+              <h2 className="max-w-[20ch] text-[clamp(30px,5vw,60px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                We build software systems that let teams scale faster.
               </h2>
             </Reveal>
-            <Reveal delay={160}>
-              <p className="mt-[18px] text-[18px] leading-[1.65] text-muted [text-shadow:0_1px_24px_rgba(0,0,0,0.55)]">
-                From early-stage MVPs to enterprise platforms, our certified engineers design, ship,
-                and operate software built to scale.
-              </p>
-            </Reveal>
-          </div>
 
-          <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, idx) => (
-              <Reveal key={service.title} delay={idx * 90}>
-                <article className="glass-card h-full rounded-[18px] p-[30px] transition-all duration-200 hover:-translate-y-1">
-                  <div className="mb-5 inline-flex h-[46px] w-[46px] items-center justify-center rounded-[12px] border border-[rgba(255,100,0,0.24)] bg-[rgba(255,100,0,0.12)] text-accent">
-                    <Icon name={service.icon} />
-                  </div>
-                  <h3 className="mb-2.5 text-[19px] font-bold tracking-[-0.01em]">
-                    {service.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.6] text-muted">{service.description}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* SOLUTIONS + STATS */}
-        <section
-          id="solutions"
-          className="relative z-10 mx-auto max-w-[1180px] px-5 py-[clamp(64px,16vw,110px)] md:px-6 md:py-[clamp(80px,12vw,160px)]"
-        >
-          <div className="grid grid-cols-1 items-center gap-[clamp(36px,6vw,72px)] lg:grid-cols-[1fr_1.05fr]">
-            <div className="text-center lg:text-left">
-              <Reveal>
-                <span className="mb-[18px] inline-block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
-                  Ready-to-scale solutions
-                </span>
-              </Reveal>
-              <Reveal delay={90}>
-                <h2 className="text-[clamp(30px,4.4vw,50px)] font-extrabold leading-[1.05] tracking-[-0.02em] [text-shadow:0_2px_40px_rgba(0,0,0,0.6)]">
-                  Ship faster with proven frameworks &amp; global delivery
-                </h2>
-              </Reveal>
-              <Reveal delay={180}>
-                <p className="mb-8 mt-[18px] text-[17px] leading-[1.65] text-muted [text-shadow:0_1px_24px_rgba(0,0,0,0.55)]">
-                  Accelerate time-to-market using Armia’s pre-built SaaS, marketplace, fintech, and
-                  logistics architectures — backed by 15+ years of production engineering.
-                </p>
-              </Reveal>
-              <Reveal delay={270}>
-                <a href="#cta" className={btnPrimary}>
-                  Explore our solutions
-                  <Icon name="arrow" className="h-[17px] w-[17px]" />
-                </a>
+            <div className="mt-12 grid gap-10 md:grid-cols-2">
+              <div />
+              <Reveal delay={100}>
+                <blockquote className="max-w-[460px] text-[20px] font-medium leading-[1.45] text-[#0a0a0a]">
+                  &ldquo;For over two decades, Armia Systems has partnered with startups and global
+                  enterprises to ship reliable software, dedicated teams, and always-on cloud
+                  infrastructure.&rdquo;
+                </blockquote>
+                <div className="mt-4 mono-tag text-[#0a0a0a]/60">
+                  Chicago, IL &amp; Kochi, India · Founded 2003
+                </div>
               </Reveal>
             </div>
 
-            <Reveal delay={160} className="glass-panel dashboard-frame rounded-[26px] p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <span className="text-[15px] font-bold tracking-[-0.01em]">
-                  Delivery · Armia Core
-                </span>
-                <span className="inline-flex items-center gap-[7px] rounded-full border border-[rgba(255,100,0,0.26)] bg-[rgba(255,100,0,0.12)] px-[11px] py-[5px] text-[12px] font-semibold text-accent">
-                  <span
-                    className="dash-live-dot h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#ff6400]"
-                    aria-hidden="true"
-                  />
-                  Global
-                </span>
-              </div>
-
-              <div
-                className="mb-[22px] flex h-[150px] items-end gap-2.5 rounded-[14px] border border-[var(--line)] bg-black/25 p-4"
-                aria-hidden="true"
-              >
-                {DASH_BARS.map((height, idx) => (
-                  <div
-                    key={idx}
-                    className="dash-bar flex-1 rounded-t-[6px] rounded-b-[3px] bg-gradient-to-b from-accent to-[rgba(224,77,0,0.25)]"
-                    style={
-                      {
-                        height: `${height}%`,
-                        "--bd": `${idx * 90}ms`,
-                      } as React.CSSProperties
-                    }
-                  />
-                ))}
-              </div>
-
-              <div className="flex flex-col gap-[14px]">
-                {DASH_ROWS.map((row) => (
-                  <div
-                    key={row.label}
-                    className="grid grid-cols-[90px_1fr] items-center gap-[14px] text-[13.5px] text-muted sm:grid-cols-[120px_1fr]"
-                  >
-                    <span>{row.label}</span>
-                    <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                      <div
-                        className="dash-fill h-full rounded-full bg-gradient-to-r from-accent-2 to-accent"
-                        style={{ "--w": row.width } as React.CSSProperties}
-                      />
+            {/* Stepped bar-chart metrics */}
+            <div className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+              {STATS.map((stat, idx) => (
+                <Reveal key={stat.label} delay={idx * 80}>
+                  <div className="border-t border-[#0a0a0a]/15 pt-6">
+                    <div className="text-[clamp(36px,4vw,52px)] font-black leading-none tracking-[-0.03em]">
+                      {stat.value}
+                    </div>
+                    <div className="mt-2 mono-tag text-[#0a0a0a]/65">{stat.label}</div>
+                    <div className="mt-6 flex flex-col gap-1.5" aria-hidden="true">
+                      {Array.from({ length: stat.bars }).map((_, b) => {
+                        const isFilled = b >= stat.bars - stat.filled;
+                        return (
+                          <div
+                            key={b}
+                            className={`h-2.5 w-full ${
+                              isFilled ? "bg-[#0a0a0a]" : "bg-[#0a0a0a]/15"
+                            }`}
+                          />
+                        );
+                      })}
                     </div>
                   </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="mt-[clamp(56px,8vw,96px)] grid grid-cols-1 gap-[18px] min-[380px]:grid-cols-2 lg:grid-cols-4">
-            {STATS.map((stat, idx) => (
-              <Reveal key={stat.label} delay={idx * 80}>
-                <div className="rounded-[18px] border border-[var(--line)] bg-[var(--glass)] px-[18px] py-[30px] text-center backdrop-blur-[12px]">
-                  <div className="bg-gradient-to-b from-white to-accent bg-clip-text text-[clamp(30px,4vw,44px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-transparent">
-                    {stat.value}
-                  </div>
-                  <div className="mt-2 text-[14px] text-muted">{stat.label}</div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA + FOOTER */}
-        <section
-          id="cta"
-          className="relative z-10 mx-auto max-w-[1180px] px-5 py-[clamp(64px,16vw,110px)] md:px-6 md:py-[clamp(80px,12vw,160px)]"
-        >
-          <div className="glass-panel cta-glow mx-auto max-w-[760px] rounded-[26px] px-[22px] py-10 text-center sm:px-[clamp(28px,5vw,64px)] sm:py-[clamp(48px,7vw,80px)]">
-            <Reveal delay={60}>
-              <span className="mb-[18px] inline-block text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">
-                Let’s build together
-              </span>
-            </Reveal>
-            <Reveal delay={140}>
-              <h2 className="text-[clamp(30px,4.4vw,50px)] font-extrabold leading-[1.05] tracking-[-0.02em] [text-shadow:0_2px_40px_rgba(0,0,0,0.6)]">
-                Turn your product vision into production software
-              </h2>
-            </Reveal>
-            <Reveal delay={220}>
-              <p className="mx-auto mb-[34px] mt-[18px] max-w-[520px] text-[17px] leading-[1.65] text-muted">
-                Talk directly with our Chicago or Kochi engineering leads. We’ll map your
-                architecture, timeline, and dedicated team.
-              </p>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="flex flex-wrap items-center justify-center gap-[14px]">
-                <a href="mailto:info@armia.com" className={`${btnPrimary} w-full sm:w-auto`}>
-                  Email info@armia.com
-                  <Icon name="arrow" className="h-[17px] w-[17px]" />
-                </a>
-                <a href="tel:+13124236728" className={`${btnOutline} w-full sm:w-auto`}>
-                  Call (312) 423-6728
-                </a>
-              </div>
-            </Reveal>
-          </div>
-
-          <footer className="mt-[clamp(64px,9vw,110px)] flex flex-col justify-between gap-9 border-t border-[var(--line)] pt-12 sm:flex-row sm:flex-wrap sm:gap-12">
-            <div className="max-w-[280px]">
-              <Brand />
-              <p className="mt-[14px] text-[14.5px] leading-[1.6] text-muted">
-                Global IT solutions, custom software engineering, and 24/7 infrastructure support.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-[clamp(32px,6vw,72px)]">
-              {FOOTER_COLS.map((col) => (
-                <div key={col.heading}>
-                  <h4 className="mb-[14px] text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-2">
-                    {col.heading}
-                  </h4>
-                  <ul className="flex flex-col gap-2.5">
-                    {col.links.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          className="text-[14.5px] text-muted transition-colors hover:text-ink"
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </Reveal>
               ))}
             </div>
-          </footer>
-
-          <p className="mt-14 text-center text-[13px] text-muted-2">
-            © {year} Armia Systems, Inc. — Chicago &amp; Kochi.
-          </p>
+          </div>
         </section>
+
+        {/* [03] WHAT WE OFFER (Black #0a0a0a) */}
+        <section
+          id="services"
+          className="bg-[#0a0a0a] py-20 text-[#f7ede4] arch-grid-dark md:py-28"
+        >
+          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+            <Reveal>
+              <div className="mono-tag mb-4 text-[#ff6400]">[03] WHAT WE OFFER_</div>
+              <h2 className="max-w-[18ch] text-[clamp(30px,5vw,60px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                The services that power digital products.
+              </h2>
+            </Reveal>
+
+            <div className="mt-14 hidden grid-cols-12 border-b border-white/15 pb-3 mono-tag text-[#9e9289] md:grid">
+              <div className="col-span-2">[ID]</div>
+              <div className="col-span-4">[SERVICE]</div>
+              <div className="col-span-6">[WHAT WE DO]</div>
+            </div>
+
+            <div className="divide-y divide-white/10">
+              {DETAILED_SERVICES.map((svc, idx) => (
+                <Reveal key={svc.id} delay={idx * 70}>
+                  <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-start md:py-12">
+                    <div className="col-span-2 text-[22px] font-black text-[#ff6400]">
+                      {svc.id}
+                    </div>
+                    <div className="col-span-4 mono-tag pt-1 text-[#d6cac0]">
+                      {svc.category}
+                    </div>
+                    <div className="col-span-6">
+                      <h3 className="text-[clamp(20px,2.4vw,28px)] font-black uppercase leading-[1.12] tracking-[-0.02em] text-[#f7ede4]">
+                        {svc.headline}
+                      </h3>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {svc.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-white/15 bg-white/[0.04] px-3 py-1 mono-tag text-[#d6cac0]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-white/15 pt-10 md:flex-row md:items-center">
+              <h3 className="text-[clamp(24px,3vw,36px)] font-black uppercase leading-none tracking-[-0.02em]">
+                Build what&apos;s holding you back.
+              </h3>
+              <a
+                href="#footer"
+                className="inline-flex items-center gap-4 border border-white/20 bg-white/[0.04] px-6 py-4 mono-tag text-[#f7ede4] transition-colors hover:border-[#ff6400] hover:bg-[#ff6400] hover:text-[#0a0a0a]"
+              >
+                <span>Request a quote</span>
+                <span className="inline-flex h-5 w-5 items-center justify-center bg-[#ff6400] text-[#0a0a0a]">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* [04] HOW IT WORKS (Cream #f2efe9) */}
+        <section
+          id="how-it-works"
+          className="bg-[#f2efe9] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
+        >
+          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+            <div className="grid gap-8 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <div className="mono-tag text-[#0a0a0a]/70">[04] HOW IT WORKS_</div>
+              </div>
+              <div className="md:col-span-8">
+                <Reveal>
+                  <h2 className="text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                    Lightning-quick execution.
+                  </h2>
+                  <p className="mt-4 max-w-[420px] text-[17px] leading-[1.5] text-[#0a0a0a]/75">
+                    From discovery call to production launch with transparent weekly sprints.
+                  </p>
+                </Reveal>
+              </div>
+            </div>
+
+            <div className="mt-16 grid grid-cols-1 border-t border-[#ff6400] sm:grid-cols-2 lg:grid-cols-4">
+              {PROCESS_STEPS.map((item, idx) => (
+                <Reveal key={item.step} delay={idx * 70}>
+                  <div
+                    className="flex h-full flex-col border-b border-r border-[#0a0a0a]/10 bg-[#f2efe9] p-6 md:p-8"
+                    style={{ paddingTop: `${28 + idx * 24}px` }}
+                  >
+                    <div className="mono-tag mb-4 flex items-center gap-2 text-[#0a0a0a]/65">
+                      <span
+                        className={`inline-block h-1.5 w-1.5 rounded-full ${
+                          idx === 0 ? "bg-[#ff6400]" : "bg-[#0a0a0a]/40"
+                        }`}
+                      />
+                      {item.step}
+                    </div>
+                    <h3 className="text-[18px] font-black uppercase tracking-[-0.01em]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.55] text-[#0a0a0a]/70">
+                      {item.description}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-20 grid gap-10 border-t border-[#0a0a0a]/15 pt-14 md:grid-cols-12">
+              <div className="md:col-span-5">
+                <h3 className="text-[clamp(24px,3vw,34px)] font-black uppercase leading-[1.05] tracking-[-0.02em]">
+                  What happens post-launch?
+                </h3>
+              </div>
+              <div className="md:col-span-7">
+                <p className="text-[20px] font-medium leading-[1.4] text-[#0a0a0a]/85">
+                  We don&apos;t disappear after deployment. Our teams monitor, optimize, and scale
+                  your software 24/7.
+                </p>
+                <div className="mt-10 grid gap-8 sm:grid-cols-3">
+                  {POST_LAUNCH.map((pl) => (
+                    <div key={pl.title}>
+                      <h4 className="text-[14px] font-bold">{pl.title}</h4>
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#0a0a0a]/70">
+                        {pl.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* [05] SOLUTIONS & DIVISIONS (Cream #ebe7df) */}
+        <section
+          id="solutions"
+          className="border-t border-[#0a0a0a]/10 bg-[#ebe7df] py-20 text-[#0a0a0a] arch-grid-light md:py-28"
+        >
+          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div className="mono-tag mb-3 text-[#0a0a0a]/70">[05] SOLUTIONS &amp; PRODUCTS_</div>
+                  <h2 className="text-[clamp(30px,5vw,56px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                    Platforms &amp; Divisions.
+                  </h2>
+                </div>
+                <a
+                  href="https://www.armia.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mono-tag inline-flex items-center gap-2 font-bold hover:text-[#ff6400]"
+                >
+                  Visit armia.com
+                  <span className="inline-block h-2.5 w-2.5 bg-[#ff6400]" />
+                </a>
+              </div>
+            </Reveal>
+
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {SOLUTIONS.map((sol, idx) => (
+                <Reveal key={sol.tag} delay={idx * 80}>
+                  <article className="flex h-full flex-col justify-between border border-[#0a0a0a]/15 bg-[#f2efe9] p-8">
+                    <div>
+                      <div className="mono-tag mb-4 text-[#ff6400]">{sol.tag}</div>
+                      <h3 className="text-[22px] font-black uppercase leading-[1.15] tracking-[-0.02em]">
+                        {sol.title}
+                      </h3>
+                      <p className="mt-4 text-[14.5px] leading-[1.6] text-[#0a0a0a]/75">
+                        {sol.description}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* [13] FOOTER (Cream #f2efe9 with giant ARMIA* wordmark) */}
+        <footer
+          id="footer"
+          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9] pt-16 text-[#0a0a0a] arch-grid-light md:pt-20"
+        >
+          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+            {/* Top row: newsletter + contact */}
+            <div className="grid gap-12 border-b border-[#0a0a0a]/15 pb-14 md:grid-cols-12">
+              <div className="md:col-span-4">
+                <div className="mono-tag mb-3 text-[#0a0a0a]/70">[13] FOOTER_</div>
+                <h3 className="text-[22px] font-black uppercase tracking-[-0.02em]">
+                  Start a Conversation
+                </h3>
+                <p className="mt-2 max-w-[280px] text-[13.5px] leading-[1.55] text-[#0a0a0a]/70">
+                  Full-cycle web, mobile, dedicated teams, and 24/7 cloud infrastructure from
+                  Chicago to Kochi.
+                </p>
+              </div>
+
+              <div className="md:col-span-8">
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <div className="mono-tag text-[#0a0a0a]/60">{OFFICES.usa.name}</div>
+                    <div className="mt-2 text-[14px] font-bold">{OFFICES.usa.company}</div>
+                    <div className="mt-1 text-[13px] text-[#0a0a0a]/75">{OFFICES.usa.address}</div>
+                    <a
+                      href={OFFICES.usa.phoneHref}
+                      className="mt-2 inline-block mono-tag font-bold text-[#0a0a0a] hover:text-[#ff6400]"
+                    >
+                      {OFFICES.usa.phone}
+                    </a>
+                  </div>
+
+                  <div>
+                    <div className="mono-tag text-[#0a0a0a]/60">{OFFICES.india.name}</div>
+                    <div className="mt-2 text-[14px] font-bold">{OFFICES.india.company}</div>
+                    <div className="mt-1 text-[13px] text-[#0a0a0a]/75">
+                      {OFFICES.india.address}
+                    </div>
+                    <a
+                      href={OFFICES.india.phoneHref}
+                      className="mt-2 inline-block mono-tag font-bold text-[#0a0a0a] hover:text-[#ff6400]"
+                    >
+                      {OFFICES.india.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mt-8">
+                  <a
+                    href={`mailto:${OFFICES.email}`}
+                    className="inline-block bg-[#ff6400] px-3 py-1.5 text-[clamp(22px,3vw,34px)] font-black uppercase tracking-[-0.02em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
+                  >
+                    {OFFICES.email}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Nav row */}
+            <div className="grid gap-10 py-14 md:grid-cols-12">
+              <div className="md:col-span-6">
+                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[NAVIGATION]</div>
+                <ul className="flex flex-col gap-1">
+                  {FOOTER_NAV.map((item) => (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        className="text-[clamp(26px,3.6vw,44px)] font-black uppercase leading-[1.02] tracking-[-0.03em] transition-colors hover:text-[#ff6400]"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="md:col-span-3">
+                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[DIVISIONS]</div>
+                <ul className="space-y-2 mono-tag text-[#0a0a0a]/80">
+                  <li>1.0 &nbsp; iScripts</li>
+                  <li>1.1 &nbsp; SupportPRO</li>
+                  <li>1.2 &nbsp; Eatyn</li>
+                </ul>
+              </div>
+
+              <div className="md:col-span-3">
+                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[LEGAL]</div>
+                <ul className="space-y-2 mono-tag text-[#0a0a0a]/80">
+                  <li>2.0 &nbsp; Privacy Policy</li>
+                  <li>2.1 &nbsp; Terms of Service</li>
+                  <li>2.2 &nbsp; Security</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Giant ARMIA* wordmark */}
+            <div className="flex flex-col items-start justify-between gap-6 border-t border-[#0a0a0a]/10 pb-8 pt-6 md:flex-row md:items-end">
+              <div className="text-[clamp(72px,18vw,220px)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0a0a0a] select-none">
+                ARMIA<span className="text-[#ff6400]">*</span>
+              </div>
+              <p className="max-w-[300px] text-[11px] leading-[1.5] text-[#0a0a0a]/60">
+                © {year} Armia Systems Inc. All rights reserved. Deerfield, IL &amp; Kochi, India.
+              </p>
+            </div>
+          </div>
+        </footer>
       </div>
     </>
   );
