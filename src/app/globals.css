@@ -54,3 +54,102 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Section-by-section CSS scroll-driven effects (progressive enhancement, transform & opacity only) */
+@supports (animation-timeline: view()) {
+  @keyframes scroll-slide-left {
+    from { opacity: 0.25; transform: translateX(-28px); }
+    to   { opacity: 1;    transform: translateX(0); }
+  }
+  @keyframes scroll-rule-draw {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes scroll-card-scale {
+    from { opacity: 0.35; transform: translateY(22px) scale(0.96); }
+    to   { opacity: 1;    transform: translateY(0) scale(1); }
+  }
+  @keyframes scroll-wordmark-rise {
+    from { opacity: 0.25; transform: translateY(36px); }
+    to   { opacity: 1;    transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-slide-left {
+      animation: scroll-slide-left linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .scroll-rule-draw {
+      transform-origin: left center;
+      animation: scroll-rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @media (min-width: 768px) {
+      .scroll-card-scale {
+        animation: scroll-card-scale linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+      .scroll-wordmark-rise {
+        animation: scroll-wordmark-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+}
+
+/* Sticky dwell zones (pure CSS, zero scroll-jacking, disabled under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .dwell-section {
+    min-height: 125vh;
+  }
+  .dwell-sticky {
+    position: sticky;
+    top: 0;
+  }
+  @media (min-width: 768px) {
+    .dwell-section {
+      min-height: 155vh;
+    }
+  }
+}
+
+/* Clipped scroll reveals for image panels (bottom-to-top + subtle scale-out) */
+.clip-reveal {
+  overflow: hidden;
+}
+.clip-reveal-img {
+  will-change: transform;
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes clip-inset-in {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes clip-img-scale {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .clip-reveal {
+      animation: clip-inset-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .clip-reveal-img {
+      animation: clip-img-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @media (hover: none) {
+      .clip-reveal-img {
+        transition: none;
+      }
+    }
+  }
+}

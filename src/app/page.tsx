@@ -1,4 +1,5 @@
-import { PlanetCanvas } from "@/components/PlanetCanvas";
+// PlanetCanvas kept for later reuse; not mounted.
+import { SplineStage } from "@/components/SplineStage";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -20,11 +21,10 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <PlanetCanvas />
 
       <div id="top" className="relative z-10">
-        {/* HERO (dark with TrustField behind it) */}
-        <header className="relative flex min-h-screen flex-col justify-between bg-[#0a0a0a]/60 arch-grid-dark">
+        {/* HERO */}
+        <header className="relative flex min-h-screen flex-col justify-between bg-[#0e0a07] arch-grid-dark">
           <nav
             aria-label="Primary"
             className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-6 py-6 md:px-12"
@@ -53,62 +53,65 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 py-16 md:px-12">
-            <Reveal delay={60}>
-              <div className="mono-tag mb-4 text-[#ff6400]">[01] ARMIA SYSTEMS_</div>
-              <h1 className="max-w-[14ch] text-[clamp(40px,7vw,92px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4] [text-shadow:0_2px_40px_rgba(0,0,0,0.65)]">
-                Engineering Growth, Not Complexity.
-              </h1>
-            </Reveal>
+          <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-6 py-12 md:px-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Reveal delay={60}>
+                <div className="mono-tag mb-4 text-[#ff6400]">[01] ARMIA SYSTEMS_</div>
+                <h1 className="max-w-[14ch] text-[clamp(40px,6.2vw,84px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4]">
+                  Engineering Growth, Not Complexity.
+                </h1>
+              </Reveal>
 
-            <Reveal delay={160}>
-              <p className="mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0] [text-shadow:0_1px_24px_rgba(0,0,0,0.65)]">
-                Full-cycle web &amp; mobile software development, dedicated engineering teams, and
-                24/7 cloud infrastructure support — from Chicago to Kochi since 2003.
-              </p>
-            </Reveal>
+              <Reveal delay={160}>
+                <p className="mt-6 max-w-[540px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
+                  Full-cycle web &amp; mobile software development, dedicated engineering teams, and
+                  24/7 cloud infrastructure support — from Chicago to Kochi since 2004.
+                </p>
+              </Reveal>
 
-            <Reveal delay={260}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#footer"
-                  className="inline-flex items-center gap-2 bg-[#ff6400] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
-                >
-                  Start Your Project
-                  <Icon name="arrow" className="h-4 w-4" />
-                </a>
-                <a
-                  href={`mailto:${OFFICES.email}`}
-                  className="inline-flex items-center gap-2 border border-white/25 bg-[#0a0a0a]/60 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#f7ede4] transition-colors hover:border-[#ff6400] hover:text-[#ff6400]"
-                >
-                  Book a Consultation
-                </a>
-              </div>
+              <Reveal delay={260}>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a
+                    href="#footer"
+                    className="inline-flex items-center gap-2 bg-[#ff6400] px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
+                  >
+                    Start Your Project
+                    <Icon name="arrow" className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={`mailto:${OFFICES.email}`}
+                    className="inline-flex items-center gap-2 border border-white/25 bg-[#0a0a0a]/60 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#f7ede4] transition-colors hover:border-[#ff6400] hover:text-[#ff6400]"
+                  >
+                    Book a Consultation
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={220} className="flex justify-center lg:col-span-5">
+              <SplineStage />
             </Reveal>
           </div>
 
-          {/* TODO: Replace placeholder slots with owner-supplied logo files in public/awards/ */}
-          <Reveal delay={300} className="mx-auto w-full max-w-[1440px] px-6 pb-8 text-center md:px-12">
-            <div className="mono-tag mb-4 text-[#9e9289]">Awards &amp; recognition</div>
-            <div className="mx-auto grid max-w-[420px] grid-cols-2 items-center justify-items-center gap-4 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-x-10 sm:gap-y-4">
-              {[0, 1, 2, 3].map((slot) => (
-                <div
-                  key={slot}
-                  aria-hidden="true"
-                  className="flex h-11 w-28 items-center justify-center rounded border border-dashed border-white/25 bg-white/[0.03] text-[11px] font-medium uppercase tracking-[0.08em] text-[#9e9289] opacity-70 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
-                >
-                  Logo
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={340} className="border-t border-white/10 bg-[#0a0a0a]/75">
-            <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-6 py-5 md:px-12">
-              <span className="mono-tag text-[#9e9289]">Trusted by</span>
-              <div className="flex flex-wrap items-center gap-x-10 gap-y-2 text-[14px] font-bold uppercase tracking-[0.12em] text-[#d6cac0]/80">
-                {CLIENT_LOGOS.map((logo) => (
-                  <span key={logo}>{logo}</span>
+          <Reveal delay={340} className="border-t border-white/15 bg-[#0a0a0a]/75">
+            <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-4 px-6 py-5 md:flex-row md:gap-8 md:px-12">
+              <span className="mono-tag whitespace-nowrap text-[#9e9289] [text-shadow:0_1px_12px_rgba(0,0,0,0.85)]">
+                Awards &amp; recognition
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+                {[
+                  { src: "/awards/bbb-a-plus.png", alt: "BBB Accredited Business A+ Rating" },
+                  { src: "/awards/clutch-2022.png", alt: "Clutch Top Developers India 2022" },
+                  { src: "/awards/aws-partner.png", alt: "AWS Partner Network Premier Consulting Partner" },
+                  { src: "/awards/nasscom.png", alt: "NASSCOM Member" },
+                  { src: "/awards/ita.png", alt: "Illinois Technology Association" },
+                ].map((award) => (
+                  <img
+                    key={award.src}
+                    src={award.src}
+                    alt={award.alt}
+                    className="h-11 w-auto rounded bg-white object-contain px-2.5 py-1 opacity-75 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0 md:h-12"
+                  />
                 ))}
               </div>
             </div>
@@ -118,28 +121,41 @@ export default function HomePage() {
         {/* [02] WHO WE ARE (Cream #f2efe9) */}
         <section
           id="who-we-are"
-          className="bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="relative bg-[#f6f1e7]/72 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px]"
         >
-          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
-            <Reveal>
-              <div className="mono-tag mb-4 text-[#0a0a0a]/70">[02] WHO WE ARE_</div>
-              <h2 className="max-w-[20ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
-                We build software systems that let teams scale faster.
-              </h2>
-            </Reveal>
-
-            <div className="mt-12 grid gap-10 md:grid-cols-2">
-              <div />
-              <Reveal delay={100}>
-                <blockquote className="max-w-[460px] text-[20px] font-medium leading-[1.45] text-[#0a0a0a]">
-                  &ldquo;For over two decades, Armia Systems has partnered with startups and global
-                  enterprises to ship reliable software, dedicated teams, and always-on cloud
-                  infrastructure.&rdquo;
-                </blockquote>
-                <div className="mt-4 mono-tag text-[#0a0a0a]/60">
-                  Chicago, IL &amp; Kochi, India · Founded 2003
-                </div>
+          <div className="sticky top-0 z-10 w-full bg-[#f6f1e7]/90 backdrop-blur-sm">
+            <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-16 md:px-12 md:pb-10 md:pt-24">
+              <Reveal>
+                <div className="mono-tag mb-4 text-[#0a0a0a]/70">[02] WHO WE ARE_</div>
+                <h2 className="scroll-slide-left max-w-[20ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
+                  We build software systems that let teams scale faster.
+                </h2>
               </Reveal>
+
+              <div className="mt-8 grid gap-10 md:grid-cols-2">
+                <div />
+                <Reveal delay={100}>
+                  <blockquote className="max-w-[460px] text-[20px] font-medium leading-[1.45] text-[#0a0a0a]">
+                    &ldquo;For over two decades, Armia Systems has partnered with startups and global
+                    enterprises to ship reliable software, dedicated teams, and always-on cloud
+                    infrastructure.&rdquo;
+                  </blockquote>
+                  <div className="mt-4 mono-tag text-[#0a0a0a]/60">
+                    Chicago, IL &amp; Kochi, India · Founded 2004
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto max-w-[1440px] px-6 pb-20 md:px-12 md:pb-28">
+            {/* Visual anchor image panel scrolls smoothly under the sticky text */}
+            <div className="clip-reveal relative z-0 mt-10 aspect-[16/9] w-full border border-[#0a0a0a]/15 bg-[#0e0a07]">
+              <img
+                src="/images/who-we-are.jpg"
+                alt="Abstract glass-and-light engineering workspace with warm orange light streaks across a dark floor"
+                className="clip-reveal-img h-full w-full object-cover"
+              />
             </div>
 
             {/* Stepped bar-chart metrics */}
@@ -184,40 +200,63 @@ export default function HomePage() {
               </h2>
             </Reveal>
 
-            <div className="mt-14 hidden grid-cols-12 border-b border-white/15 pb-3 mono-tag text-[#9e9289] md:grid">
-              <div className="col-span-2">[ID]</div>
-              <div className="col-span-4">[SERVICE]</div>
-              <div className="col-span-6">[WHAT WE DO]</div>
+            <div className="mt-14 hidden grid-cols-12 items-center border-b border-white/15 pb-3 mono-tag text-[#9e9289] md:grid">
+              <div className="col-span-1">[ID]</div>
+              <div className="col-span-3">[PREVIEW]</div>
+              <div className="col-span-8">[SERVICE &amp; WHAT WE DO]</div>
             </div>
 
             <div className="divide-y divide-white/10">
-              {DETAILED_SERVICES.map((svc, idx) => (
-                <Reveal key={svc.id} delay={idx * 70}>
-                  <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-start md:py-12">
-                    <div className="col-span-2 text-[22px] font-black text-[#ff6400]">
-                      {svc.id}
-                    </div>
-                    <div className="col-span-4 mono-tag pt-1 text-[#d6cac0]">
-                      {svc.category}
-                    </div>
-                    <div className="col-span-6">
-                      <h3 className="text-[clamp(20px,2.4vw,28px)] font-black uppercase leading-[1.12] tracking-[-0.02em] text-[#f7ede4]">
-                        {svc.headline}
-                      </h3>
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {svc.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-white/15 bg-white/[0.04] px-3 py-1 mono-tag text-[#d6cac0]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+              {DETAILED_SERVICES.map((svc, idx) => {
+                const imgSrc =
+                  svc.id === "01"
+                    ? "/images/service-01.jpg"
+                    : svc.id === "02"
+                      ? "/images/service-02.jpg"
+                      : svc.id === "03"
+                        ? "/images/service-03.jpg"
+                        : svc.id === "04"
+                          ? "/images/service-04.jpg"
+                          : null;
+                return (
+                  <Reveal key={svc.id} delay={idx * 70}>
+                    <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 md:py-12">
+                      <div className="text-[22px] font-black text-[#ff6400] md:col-span-1">
+                        {svc.id}
+                      </div>
+                      <div className="md:col-span-3">
+                        {imgSrc && (
+                          <div className="clip-reveal aspect-[4/3] w-full border border-white/15 bg-[#0e0a07]">
+                            <img
+                              src={imgSrc}
+                              alt={`${svc.category} abstract visual`}
+                              className="clip-reveal-img h-full w-full object-cover"
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <div className="md:col-span-8">
+                        <div className="mono-tag mb-2 text-[#ff6400]">
+                          {svc.category}
+                        </div>
+                        <h3 className="text-[clamp(20px,2.4vw,28px)] font-black uppercase leading-[1.12] tracking-[-0.02em] text-[#f7ede4]">
+                          {svc.headline}
+                        </h3>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {svc.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="border border-white/15 bg-white/[0.04] px-3 py-1 mono-tag text-[#d6cac0]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                );
+              })}
             </div>
 
             <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-white/15 pt-10 md:flex-row md:items-center">
@@ -240,9 +279,9 @@ export default function HomePage() {
         {/* [04] HOW IT WORKS (Cream #f2efe9) */}
         <section
           id="how-it-works"
-          className="bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="dwell-section bg-[#f6f1e7]/72 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px]"
         >
-          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+          <div className="dwell-sticky mx-auto max-w-[1440px] px-6 py-20 md:px-12 md:py-28">
             <div className="grid gap-8 md:grid-cols-12">
               <div className="md:col-span-4">
                 <div className="mono-tag text-[#0a0a0a]/70">[04] HOW IT WORKS_</div>
@@ -259,13 +298,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-16 grid grid-cols-1 border-t border-[#ff6400] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative mt-16 grid grid-cols-1 items-stretch sm:grid-cols-2 lg:grid-cols-4">
+              <div className="scroll-rule-draw absolute inset-x-0 top-0 h-[2px] bg-[#ff6400]" aria-hidden="true" />
               {PROCESS_STEPS.map((item, idx) => (
-                <Reveal key={item.step} delay={idx * 70}>
-                  <div
-                    className="flex h-full flex-col border-b border-r border-[#0a0a0a]/10 bg-[#f2efe9] p-6 md:p-8"
-                    style={{ paddingTop: `${28 + idx * 24}px` }}
-                  >
+                <Reveal key={item.step} delay={idx * 70} className="h-full">
+                  <div className="flex h-full flex-col border-b border-r border-[#0a0a0a]/10 bg-[#f2efe9] p-6 md:p-8">
                     <div className="mono-tag mb-4 flex items-center gap-2 text-[#0a0a0a]/65">
                       <span
                         className={`inline-block h-1.5 w-1.5 rounded-full ${
@@ -273,6 +310,13 @@ export default function HomePage() {
                         }`}
                       />
                       {item.step}
+                    </div>
+                    <div className="clip-reveal mb-5 aspect-[4/3] w-full border border-[#0a0a0a]/15 bg-[#0e0a07]">
+                      <img
+                        src={`/images/process-0${idx + 1}.jpg`}
+                        alt={`${item.title} abstract visual`}
+                        className="clip-reveal-img h-full w-full object-cover"
+                      />
                     </div>
                     <h3 className="text-[18px] font-black uppercase tracking-[-0.01em]">
                       {item.title}
@@ -285,7 +329,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-20 grid gap-10 border-t border-[#0a0a0a]/15 pt-14 md:grid-cols-12">
+            <div className="mt-14 grid gap-10 border-t border-[#0a0a0a]/15 pt-12 md:grid-cols-12">
               <div className="md:col-span-5">
                 <h3 className="text-[clamp(24px,3vw,34px)] font-black uppercase leading-[1.05] tracking-[-0.02em]">
                   What happens post-launch?
@@ -314,7 +358,7 @@ export default function HomePage() {
         {/* [05] SOLUTIONS & DIVISIONS (Cream #ebe7df) */}
         <section
           id="solutions"
-          className="border-t border-[#0a0a0a]/10 bg-[#f2efe9]/70 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
+          className="border-t border-[#0a0a0a]/10 bg-[#f6f1e7]/72 py-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:py-28"
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
@@ -340,8 +384,15 @@ export default function HomePage() {
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {SOLUTIONS.map((sol, idx) => (
                 <Reveal key={sol.tag} delay={idx * 80}>
-                  <article className="flex h-full flex-col justify-between border border-[#0a0a0a]/15 bg-[#f2efe9] p-8">
+                  <article className="scroll-card-scale group flex h-full flex-col justify-between border border-[#0a0a0a]/15 bg-[#f2efe9] p-8 transition-transform duration-300 md:hover:-translate-y-1">
                     <div>
+                      <div className="clip-reveal mb-5 aspect-[4/3] w-full border border-[#0a0a0a]/15 bg-[#0e0a07]">
+                        <img
+                          src={`/images/platforms-0${idx + 1}.jpg`}
+                          alt={`${sol.title} abstract visual`}
+                          className="clip-reveal-img h-full w-full object-cover transition-transform duration-500 md:group-hover:scale-[1.03]"
+                        />
+                      </div>
                       <div className="mono-tag mb-4 text-[#ff6400]">{sol.tag}</div>
                       <h3 className="text-[22px] font-black uppercase leading-[1.15] tracking-[-0.02em]">
                         {sol.title}
@@ -360,14 +411,14 @@ export default function HomePage() {
         {/* [13] FOOTER (Cream #f2efe9 with giant ARMIA* wordmark) */}
         <footer
           id="footer"
-          className="border-t border-[#0a0a0a]/15 bg-[#f2efe9]/70 pt-20 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] md:pt-28 overflow-hidden"
+          className="dwell-section border-t border-[#0a0a0a]/15 bg-[#f6f1e7]/72 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px] overflow-x-clip"
         >
-          <div className="mx-auto max-w-[1440px] px-6 md:px-12">
+          <div className="dwell-sticky mx-auto max-w-[1440px] px-6 pt-20 md:px-12 md:pt-28">
             {/* Top row: newsletter + contact */}
             <div className="grid gap-12 border-b border-[#0a0a0a]/15 pb-14 md:grid-cols-12">
               <div className="md:col-span-4">
-                <div className="mono-tag mb-4 text-[#0a0a0a]/70">[13] FOOTER_</div>
-                <img src="/logo.svg" alt="Armia Systems" className="mb-4 h-12 w-auto md:h-14" />
+                <div className="mono-tag mb-4 text-[#0a0a0a]/85">[13] FOOTER_</div>
+                <img src="/logo.svg" alt="Armia Systems Inc." className="mb-4 h-12 w-auto" />
                 <h3 className="text-[22px] font-black uppercase tracking-[-0.02em]">
                   Start a Conversation
                 </h3>
@@ -382,10 +433,10 @@ export default function HomePage() {
                   <div>
                     <div className="mono-tag text-[#0a0a0a]/60">{OFFICES.usa.name}</div>
                     <div className="mt-2 text-[14px] font-bold">{OFFICES.usa.company}</div>
-                    <div className="mt-1 text-[13px] text-[#0a0a0a]/75">{OFFICES.usa.address}</div>
+                    <div className="mt-1 text-[14px] text-[#0a0a0a]/85">{OFFICES.usa.address}</div>
                     <a
                       href={OFFICES.usa.phoneHref}
-                      className="mt-2 inline-block mono-tag font-bold text-[#0a0a0a] hover:text-[#ff6400]"
+                      className="mt-2 inline-block text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
                     >
                       {OFFICES.usa.phone}
                     </a>
@@ -394,12 +445,12 @@ export default function HomePage() {
                   <div>
                     <div className="mono-tag text-[#0a0a0a]/60">{OFFICES.india.name}</div>
                     <div className="mt-2 text-[14px] font-bold">{OFFICES.india.company}</div>
-                    <div className="mt-1 text-[13px] text-[#0a0a0a]/75">
+                    <div className="mt-1 text-[14px] text-[#0a0a0a]/85">
                       {OFFICES.india.address}
                     </div>
                     <a
                       href={OFFICES.india.phoneHref}
-                      className="mt-2 inline-block mono-tag font-bold text-[#0a0a0a] hover:text-[#ff6400]"
+                      className="mt-2 inline-block text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
                     >
                       {OFFICES.india.phone}
                     </a>
@@ -420,7 +471,7 @@ export default function HomePage() {
             {/* Nav row */}
             <div className="grid gap-10 py-14 md:grid-cols-12">
               <div className="md:col-span-6">
-                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[NAVIGATION]</div>
+                <div className="mono-tag mb-4 font-semibold text-[#d94e00]">[NAVIGATION]</div>
                 <ul className="flex flex-col gap-1">
                   {FOOTER_NAV.map((item) => (
                     <li key={item.label}>
@@ -436,7 +487,7 @@ export default function HomePage() {
               </div>
 
               <div className="md:col-span-3">
-                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[DIVISIONS]</div>
+                <div className="mono-tag mb-4 font-semibold text-[#d94e00]">[DIVISIONS]</div>
                 <ul className="space-y-2 mono-tag text-[#0a0a0a]/80">
                   <li>1.0 &nbsp; iScripts</li>
                   <li>1.1 &nbsp; SupportPRO</li>
@@ -445,7 +496,7 @@ export default function HomePage() {
               </div>
 
               <div className="md:col-span-3">
-                <div className="mono-tag mb-4 text-[#0a0a0a]/55">[LEGAL]</div>
+                <div className="mono-tag mb-4 font-semibold text-[#d94e00]">[LEGAL]</div>
                 <ul className="space-y-2 mono-tag text-[#0a0a0a]/80">
                   <li>2.0 &nbsp; Privacy Policy</li>
                   <li>2.1 &nbsp; Terms of Service</li>
@@ -456,10 +507,10 @@ export default function HomePage() {
 
             {/* Giant ARMIA* wordmark */}
             <div className="flex flex-col items-start justify-between gap-6 border-t border-[#0a0a0a]/10 pb-8 pt-6 md:flex-row md:items-end">
-              <div className="text-[clamp(56px,16vw,210px)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0a0a0a] select-none">
+              <div className="scroll-wordmark-rise clip-reveal text-[clamp(56px,16vw,210px)] font-black uppercase leading-[0.8] tracking-[-0.05em] text-[#0a0a0a] select-none">
                 ARMIA<span className="text-[#ff6400]">*</span>
               </div>
-              <p className="max-w-[300px] text-[11px] leading-[1.5] text-[#0a0a0a]/60">
+              <p className="max-w-[320px] text-[13px] leading-[1.5] text-[#0a0a0a]/85">
                 © {year} Armia Systems Inc. All rights reserved. Deerfield, IL &amp; Kochi, India.
               </p>
             </div>

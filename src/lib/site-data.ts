@@ -26,14 +26,14 @@ export const CLIENT_LOGOS = [
 
 export const STATS = [
   {
-    value: "20+",
+    value: "12+",
     label: "Years in business",
     bars: 10,
     filled: 8,
   },
   {
-    value: "180+",
-    label: "Global engineers & specialists",
+    value: "100+",
+    label: "Employees",
     bars: 10,
     filled: 7,
   },

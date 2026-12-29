@@ -65,23 +65,30 @@ const CONFIG = {
 
 const LAYERS = { NONE: 0, TORUS_SCENE: 1, BLOOM_SCENE: 2, ENTIRE_SCENE: 3 } as const;
 
+// Section-synced stops: Hero (0), Who we are (0.2), Services (0.4), How it works (0.6), Platforms (0.8), Footer (1.0)
 const STOPS_X = [
-  { p: 0, v: 0 },
-  { p: 0.32, v: -1.4 },
-  { p: 0.64, v: 1.4 },
-  { p: 1, v: 0 },
+  { p: 0.0, v: 0 },
+  { p: 0.2, v: -1.2 },
+  { p: 0.4, v: 1.3 },
+  { p: 0.6, v: -1.3 },
+  { p: 0.8, v: 1.1 },
+  { p: 1.0, v: 0 },
 ];
 const STOPS_Y = [
-  { p: 0, v: -4.5 },
-  { p: 0.32, v: 0.55 },
-  { p: 0.64, v: 0.45 },
-  { p: 1, v: -0.6 },
+  { p: 0.0, v: -4.5 },
+  { p: 0.2, v: 0.45 },
+  { p: 0.4, v: 0.35 },
+  { p: 0.6, v: 0.15 },
+  { p: 0.8, v: -0.25 },
+  { p: 1.0, v: -0.6 },
 ];
 const STOPS_S = [
-  { p: 0, v: 2.15 },
-  { p: 0.32, v: 1.0 },
-  { p: 0.64, v: 0.95 },
-  { p: 1, v: 1.0 },
+  { p: 0.0, v: 2.15 },
+  { p: 0.2, v: 1.05 },
+  { p: 0.4, v: 0.96 },
+  { p: 0.6, v: 1.0 },
+  { p: 0.8, v: 0.95 },
+  { p: 1.0, v: 1.02 },
 ];
 
 const SNOISE = `
