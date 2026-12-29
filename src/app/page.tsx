@@ -1,4 +1,4 @@
-import { ArmiaCore } from "@/components/ArmiaCore";
+import { ServerStack } from "@/components/ServerStack";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -39,7 +39,7 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <ArmiaCore />
+      <ServerStack />
 
       <div id="top" className="relative z-10">
         {/* HERO */}
