@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 /**
- * TrustField: a warm, procedural Three.js background representing Armia Systems'
- * experience and reliability strictly using the STATS values:
- *  - 180+ engineers & certified specialists (180 glowing instanced units)
- *  - 90% client return & retention rate (separate 90%-filled ring)
- *  - 15+ years of engineering experience (thin glowing bar timeline, 0 to 15+)
- *  - 24/7 global support & delivery (continuous heartbeat line, Chicago ↔ Kochi)
+ * TrustField: a warm, procedural Three.js hero background representing
+ * Armia Systems' experience and team size:
+ *  - 100+ employees (100 glowing instanced units in a loose organic cluster)
+ *  - 12+ years of experience (thin glowing timeline with ticks 0 to 12+)
+ *
+ * No external assets. Three.js 0.143.0 API.
  */
 
 const STOPS_X = [
@@ -61,19 +61,18 @@ function isWebGLAvailable(): boolean {
 export function TrustField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const timelineGrowRef = useRef(0);
   const [webglOk, setWebglOk] = useState(true);
-  const [revealed, setRevealed] = useState<[boolean, boolean, boolean, boolean]>([false, false, false, false]);
-  const [counts, setCounts] = useState({ years: 0, retention: 0, engineers: 0 });
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [revealed, setRevealed] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [counts, setCounts] = useState({ years: 0, employees: 0 });
 
-  // Staggered reveal & count-up animation
+  // Staggered reveal (0ms, 80ms, 160ms) & count-up animation (12, 100)
   useEffect(() => {
     const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReducedMotion(isReduced);
-
     if (isReduced) {
-      setRevealed([true, true, true, true]);
-      setCounts({ years: 15, retention: 90, engineers: 180 });
+      setRevealed([true, true, true]);
+      setCounts({ years: 12, employees: 100 });
+      timelineGrowRef.current = 1;
       return;
     }
 
@@ -87,14 +86,14 @@ export function TrustField() {
       if (counted) return;
       counted = true;
       const start = performance.now();
-      const duration = 1200;
+      const duration = 1100;
       const tick = (now: number) => {
         const t = clamp((now - start) / duration, 0, 1);
         const eased = 1 - Math.pow(1 - t, 3);
+        timelineGrowRef.current = eased;
         setCounts({
-          years: Math.round(eased * 15),
-          retention: Math.round(eased * 90),
-          engineers: Math.round(eased * 180),
+          years: Math.round(eased * 12),
+          employees: Math.round(eased * 100),
         });
         if (t < 1) requestAnimationFrame(tick);
       };
@@ -106,10 +105,10 @@ export function TrustField() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           obs.unobserve(entry.target);
-          [0, 80, 160, 240].forEach((delay, idx) => {
+          [0, 80, 160].forEach((delay, idx) => {
             const id = window.setTimeout(() => {
               setRevealed((prev) => {
-                const next: [boolean, boolean, boolean, boolean] = [...prev];
+                const next: [boolean, boolean, boolean] = [...prev];
                 next[idx] = true;
                 return next;
               });
@@ -154,7 +153,7 @@ export function TrustField() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
-    camera.position.set(0, 0, 8.6);
+    camera.position.set(0, 0, 8.2);
 
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
@@ -162,13 +161,13 @@ export function TrustField() {
     const world = new THREE.Group();
     scene.add(world);
 
-    // 1. Team field: 180 small glowing instanced units (one per engineer)
-    const UNIT_COUNT = 180;
-    const unitGeo = new THREE.SphereGeometry(0.052, 8, 8);
+    // 1. Team field: 100 small glowing instanced units (one per employee)
+    const UNIT_COUNT = 100;
+    const unitGeo = new THREE.SphereGeometry(0.06, 10, 10);
     const unitMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color("#ffffff"),
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -176,7 +175,7 @@ export function TrustField() {
     geometries.push(unitGeo);
     materials.push(unitMat);
 
-    const cols = 18;
+    const cols = 10;
     const rows = 10;
     const basePositions: THREE.Vector3[] = [];
     const phases: number[] = [];
@@ -188,13 +187,13 @@ export function TrustField() {
     for (let i = 0; i < UNIT_COUNT; i++) {
       const col = i % cols;
       const row = Math.floor(i / cols);
-      const jitterX = (Math.sin(i * 12.9898) * 0.5) * 0.16;
-      const jitterY = (Math.cos(i * 78.233) * 0.5) * 0.16;
-      const x = (col - (cols - 1) / 2) * 0.36 + jitterX - 0.85;
-      const y = (row - (rows - 1) / 2) * 0.31 + jitterY + 0.15;
-      const z = Math.sin(i * 0.7) * 0.35;
+      const jitterX = Math.sin(i * 12.9898) * 0.14;
+      const jitterY = Math.cos(i * 78.233) * 0.14;
+      const x = (col - (cols - 1) / 2) * 0.56 + jitterX;
+      const y = (row - (rows - 1) / 2) * 0.36 + jitterY - 0.15;
+      const z = Math.sin(i * 0.65) * 0.32;
       basePositions.push(new THREE.Vector3(x, y, z));
-      phases.push(i * 0.18 + col * 0.25);
+      phases.push(i * 0.22 + col * 0.3);
 
       dummy.position.set(x, y, z);
       dummy.scale.setScalar(1);
@@ -206,95 +205,40 @@ export function TrustField() {
     if (teamMesh.instanceColor) teamMesh.instanceColor.needsUpdate = true;
     world.add(teamMesh);
 
-    // 2. Client retention ring (separate from the 180-unit field), 90% filled
-    const ringRadius = 1.05;
-    const ringTrackGeo = new THREE.RingGeometry(ringRadius - 0.06, ringRadius + 0.06, 64, 1, 0, Math.PI * 2);
-    const ringTrackMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#3a2f27"),
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-    });
-    const ringTrack = new THREE.Mesh(ringTrackGeo, ringTrackMat);
-    ringTrack.position.set(3.25, 0.35, 0.1);
-    world.add(ringTrack);
-
-    const ringFillGeo = new THREE.RingGeometry(
-      ringRadius - 0.06,
-      ringRadius + 0.06,
-      64,
-      1,
-      Math.PI / 2,
-      Math.PI * 2 * 0.9
-    );
-    const ringFillMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(ACCENT),
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.92,
-      depthWrite: false,
-    });
-    const ringFill = new THREE.Mesh(ringFillGeo, ringFillMat);
-    ringFill.position.copy(ringTrack.position);
-    world.add(ringFill);
-    geometries.push(ringTrackGeo, ringFillGeo);
-    materials.push(ringTrackMat, ringFillMat);
-
-    // 3. 15+ years bar timeline along the top/left edge
+    // 2. Experience timeline: thin glowing line + ticks from 0 to 12+ years
+    const timelineWidth = 5.4;
+    const timelineY = 2.05;
     const timelineGroup = new THREE.Group();
-    timelineGroup.position.set(-3.9, 2.15, 0.1);
-    const tickGeo = new THREE.PlaneGeometry(0.18, 0.045);
+    timelineGroup.position.set(-timelineWidth / 2, timelineY, 0.15);
+
+    const barGeo = new THREE.PlaneGeometry(timelineWidth, 0.025);
+    barGeo.translate(timelineWidth / 2, 0, 0);
+    const barMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(ACCENT),
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+    });
+    const barMesh = new THREE.Mesh(barGeo, barMat);
+    barMesh.scale.x = prefersReduced ? 1 : 0.01;
+    timelineGroup.add(barMesh);
+
+    const tickGeo = new THREE.PlaneGeometry(0.03, 0.16);
     const tickMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color(ACCENT_SOFT),
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.78,
       depthWrite: false,
     });
-    const tickMeshes: THREE.Mesh[] = [];
-    for (let t = 0; t <= 15; t++) {
+    for (let t = 0; t <= 12; t++) {
       const m = new THREE.Mesh(tickGeo, tickMat);
-      m.position.set(t * 0.24, 0, 0);
-      m.scale.x = t % 5 === 0 ? 1.0 : 0.65;
+      m.position.set((t / 12) * timelineWidth, 0, 0);
+      m.scale.y = t % 4 === 0 ? 1.1 : 0.6;
       timelineGroup.add(m);
-      tickMeshes.push(m);
     }
-    geometries.push(tickGeo);
-    materials.push(tickMat);
+    geometries.push(barGeo, tickGeo);
+    materials.push(barMat, tickMat);
     world.add(timelineGroup);
-
-    // 4. 24/7 continuous heartbeat line with handoff pulse (Chicago ↔ Kochi)
-    const hbPointsCount = 80;
-    const hbPositions = new Float32Array(hbPointsCount * 3);
-    for (let i = 0; i < hbPointsCount; i++) {
-      const u = i / (hbPointsCount - 1);
-      hbPositions[i * 3] = lerp(-4.4, 4.4, u);
-      hbPositions[i * 3 + 1] = -2.15;
-      hbPositions[i * 3 + 2] = 0.2;
-    }
-    const hbGeo = new THREE.BufferGeometry();
-    hbGeo.setAttribute("position", new THREE.BufferAttribute(hbPositions, 3));
-    const hbMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color(ACCENT),
-      transparent: true,
-      opacity: 0.65,
-    });
-    const hbLine = new THREE.Line(hbGeo, hbMat);
-    world.add(hbLine);
-
-    const pulseGeo = new THREE.SphereGeometry(0.085, 10, 10);
-    const pulseMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(ACCENT_SOFT),
-      transparent: true,
-      opacity: 0.95,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const handoffPulse = new THREE.Mesh(pulseGeo, pulseMat);
-    handoffPulse.position.set(-4.4, -2.15, 0.22);
-    world.add(handoffPulse);
-    geometries.push(hbGeo, pulseGeo);
-    materials.push(hbMat, pulseMat);
 
     const onResize = () => {
       width = window.innerWidth;
@@ -324,44 +268,35 @@ export function TrustField() {
         const k = Math.min(1, dt * 3.2);
         const isNarrow = width < 768;
         const tx = isNarrow ? 0 : sample(STOPS_X, curP);
-        const ty = isNarrow ? -0.4 : sample(STOPS_Y, curP);
-        const ts = (isNarrow ? 0.62 : 1.0) * sample(STOPS_S, curP);
+        const ty = isNarrow ? -0.35 : sample(STOPS_Y, curP);
+        const ts = (isNarrow ? 0.6 : 1.0) * sample(STOPS_S, curP);
 
         world.position.x = lerp(world.position.x, tx, k);
         world.position.y = lerp(world.position.y, ty, k);
         world.scale.setScalar(lerp(world.scale.x, ts, k));
 
-        // Gentle ripple across the 180 engineer units
+        // Grow timeline bar from 0 to final length on reveal
+        barMesh.scale.x = lerp(barMesh.scale.x, Math.max(0.01, timelineGrowRef.current), Math.min(1, dt * 5));
+
+        // Gentle breathing ripple across the 100 employee units
         for (let i = 0; i < UNIT_COUNT; i++) {
           const p = basePositions[i];
-          const wave = 0.5 + 0.5 * Math.sin(elapsed * 1.4 - phases[i]);
-          const brightness = 0.35 + 0.65 * wave;
+          const wave = 0.5 + 0.5 * Math.sin(elapsed * 1.35 - phases[i]);
+          const brightness = 0.32 + 0.68 * wave;
           tmpColor.copy(dimWarm).lerp(accentColor, brightness);
           teamMesh.setColorAt(i, tmpColor);
 
-          dummy.position.set(p.x, p.y + Math.sin(elapsed * 0.9 + phases[i]) * 0.03, p.z);
-          dummy.scale.setScalar(0.82 + wave * 0.36);
+          dummy.position.set(p.x, p.y + Math.sin(elapsed * 0.85 + phases[i]) * 0.035, p.z);
+          dummy.scale.setScalar(0.84 + wave * 0.34);
           dummy.updateMatrix();
           teamMesh.setMatrixAt(i, dummy.matrix);
         }
         teamMesh.instanceMatrix.needsUpdate = true;
         if (teamMesh.instanceColor) teamMesh.instanceColor.needsUpdate = true;
-
-        // Subtle heartbeat wave & Chicago <-> Kochi handoff pulse
-        const posAttr = hbGeo.getAttribute("position") as THREE.BufferAttribute;
-        const pulseU = (elapsed * 0.22) % 1;
-        for (let i = 0; i < hbPointsCount; i++) {
-          const u = i / (hbPointsCount - 1);
-          const dist = Math.abs(u - pulseU);
-          const spike = dist < 0.06 ? Math.sin(((0.06 - dist) / 0.06) * Math.PI) * 0.26 : 0;
-          const baseWave = Math.sin(u * 12 + elapsed * 1.6) * 0.025;
-          posAttr.setY(i, -2.15 + baseWave + spike);
-        }
-        posAttr.needsUpdate = true;
-        handoffPulse.position.x = lerp(-4.4, 4.4, pulseU);
       } else {
         const isNarrow = width < 768;
-        world.scale.setScalar(isNarrow ? 0.62 : 1.0);
+        world.scale.setScalar(isNarrow ? 0.6 : 1.0);
+        barMesh.scale.x = 1;
       }
 
       renderer.render(scene, camera);
@@ -388,25 +323,20 @@ export function TrustField() {
       {webglOk && <canvas ref={canvasRef} className="block h-full w-full" />}
 
       {/* HTML overlay labels (sentence case, no uppercase/letter-spacing, dark backing, >= 4.5:1 contrast) */}
-      <div className="absolute inset-x-0 bottom-5 mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-4 sm:bottom-6 sm:px-6">
+      <div className="absolute inset-x-0 bottom-5 mx-auto flex max-w-[1180px] flex-wrap items-center justify-center gap-3 px-4 sm:bottom-6 sm:justify-between sm:px-6">
         <div className={cardClass(0)} style={{ letterSpacing: "0", textTransform: "none" }}>
-          <span className="font-semibold text-[#ffc288]">{counts.years}+</span>{" "}
-          <span className="text-[12px]">years of engineering experience</span>
+          <span className="font-semibold text-[#ffc288]">{counts.employees}+</span>{" "}
+          <span className="text-[12px]">employees</span>
         </div>
         <div className={cardClass(1)} style={{ letterSpacing: "0", textTransform: "none" }}>
-          <span className="font-semibold text-[#ffc288]">{counts.retention}%</span>{" "}
-          <span className="text-[12px]">client return &amp; retention rate</span>
-        </div>
-        <div className={cardClass(2)} style={{ letterSpacing: "0", textTransform: "none" }}>
-          <span className="font-semibold text-[#ffc288]">{counts.engineers}+</span>{" "}
-          <span className="text-[12px]">engineers &amp; certified specialists</span>
+          <span className="font-semibold text-[#ffc288]">{counts.years}+</span>{" "}
+          <span className="text-[12px]">years of experience</span>
         </div>
         <div
-          className={`${cardClass(3)} ${reducedMotion ? "opacity-95" : ""}`}
+          className={`${cardClass(2)} text-[12px] text-[#f7ede4]`}
           style={{ letterSpacing: "0", textTransform: "none" }}
         >
-          <span className="font-semibold text-[#ffc288]">24/7</span>{" "}
-          <span className="text-[12px]">global support &amp; delivery · Chicago &amp; Kochi</span>
+          Timeline: 0 → 12+ years
         </div>
       </div>
     </div>
