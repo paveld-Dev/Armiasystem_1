@@ -1,4 +1,4 @@
-import { PlanetCanvas } from "@/components/PlanetCanvas";
+import { ArmiaCore } from "@/components/ArmiaCore";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -39,7 +39,7 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <PlanetCanvas />
+      <ArmiaCore />
 
       <div id="top" className="relative z-10">
         {/* HERO */}
