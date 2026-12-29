@@ -1,7 +1,18 @@
+export type IconName =
+  | "workflow"
+  | "bolt"
+  | "leads"
+  | "analytics"
+  | "shield"
+  | "globe"
+  | "arrow";
+
 export const NAV_LINKS = [
+  { label: "Who We Are", href: "#who-we-are" },
   { label: "Services", href: "#services" },
+  { label: "Process", href: "#how-it-works" },
   { label: "Solutions", href: "#solutions" },
-  { label: "Locations", href: "#cta" },
+  { label: "Contact", href: "#footer" },
 ] as const;
 
 export const CLIENT_LOGOS = [
@@ -13,99 +24,176 @@ export const CLIENT_LOGOS = [
   "Eatyn",
 ] as const;
 
-export type IconName =
-  | "workflow"
-  | "bolt"
-  | "leads"
-  | "analytics"
-  | "shield"
-  | "globe"
-  | "arrow";
+export const STATS = [
+  {
+    value: "20+",
+    label: "Years in business",
+    bars: 10,
+    filled: 8,
+  },
+  {
+    value: "180+",
+    label: "Global engineers & specialists",
+    bars: 10,
+    filled: 7,
+  },
+  {
+    value: "90%",
+    label: "Client return & retention",
+    bars: 10,
+    filled: 9,
+  },
+  {
+    value: "24/7",
+    label: "Cloud & server support",
+    bars: 10,
+    filled: 6,
+  },
+] as const;
 
-export interface ServiceItem {
-  icon: Exclude<IconName, "arrow">;
-  title: string;
-  description: string;
+export interface DetailedService {
+  id: string;
+  category: string;
+  headline: string;
+  tags: readonly string[];
 }
 
-export const SERVICES: ServiceItem[] = [
+export const DETAILED_SERVICES: DetailedService[] = [
   {
-    icon: "workflow",
-    title: "Custom Software & Web Apps",
-    description:
-      "Tailored enterprise platforms and modern web applications engineered for speed, reliability, and scale.",
+    id: "01",
+    category: "Custom Software & Web Apps",
+    headline: "Full-cycle web platforms engineered for scale and reliability.",
+    tags: [
+      "Enterprise Web Apps",
+      "SaaS Platforms",
+      "API Architecture",
+      "Legacy Modernization",
+    ],
   },
   {
-    icon: "bolt",
-    title: "Mobile App Development",
-    description:
-      "Native and cross-platform iOS, Android, and React Native experiences built for high retention and performance.",
+    id: "02",
+    category: "Mobile App Development",
+    headline: "Native and cross-platform apps built for retention and speed.",
+    tags: [
+      "iOS & Android",
+      "React Native",
+      "On-Demand Mobility",
+      "UI/UX Engineering",
+    ],
   },
   {
-    icon: "leads",
-    title: "Dedicated Dev Teams",
-    description:
-      "Extend your capacity with vetted software engineers, UI/UX designers, and DevOps specialists aligned to your roadmap.",
+    id: "03",
+    category: "Dedicated Dev Teams",
+    headline: "Scale capacity with vetted offshore engineers aligned to your roadmap.",
+    tags: [
+      "Team Augmentation",
+      "Full-Stack Developers",
+      "QA & Automation",
+      "DevOps Engineers",
+    ],
   },
   {
-    icon: "analytics",
-    title: "Startup Consulting & MVPs",
-    description:
-      "Technical validation, architecture blueprints, and rapid MVP delivery to take your idea from concept to launch.",
-  },
-  {
-    icon: "shield",
-    title: "24/7 Cloud & Server Support",
-    description:
-      "Always-on infrastructure management, AWS & Azure ops, and hosting support powered by our SupportPRO division.",
-  },
-  {
-    icon: "globe",
-    title: "E-Commerce & Marketplaces",
-    description:
-      "Multi-vendor storefronts, recurring billing, and distributed commerce platforms ready to launch and grow.",
+    id: "04",
+    category: "24/7 Cloud & Server Support",
+    headline: "Always-on infrastructure management powered by SupportPRO.",
+    tags: [
+      "AWS & Azure Ops",
+      "Hosting Support",
+      "Security Hardening",
+      "Server Monitoring",
+    ],
   },
 ];
 
-export const DASH_BARS = [62, 88, 47, 95, 71, 80, 58] as const;
-
-export const DASH_ROWS = [
-  { label: "Marketplaces", width: "90%" },
-  { label: "Web & Mobile", width: "72%" },
-  { label: "Cloud & DevOps", width: "48%" },
-  { label: "Fintech & Logi", width: "34%" },
+export const PROCESS_STEPS = [
+  {
+    step: "Phase 1",
+    title: "Discovery & Audit",
+    description:
+      "We map your business goals, technical requirements, and architecture roadmap.",
+  },
+  {
+    step: "Phase 2",
+    title: "Solution Design",
+    description:
+      "Custom system blueprints, UI/UX prototypes, and sprint plans tailored to your product.",
+  },
+  {
+    step: "Phase 3",
+    title: "Build & Test",
+    description:
+      "Agile development from Chicago and Kochi with continuous QA and transparent demos.",
+  },
+  {
+    step: "Phase 4",
+    title: "Deploy & Support",
+    description:
+      "Zero-downtime launch backed by 24/7 monitoring, scaling, and ongoing maintenance.",
+  },
 ] as const;
 
-export const STATS = [
-  { value: "15+", label: "Years of engineering experience" },
-  { value: "90%", label: "Client return & retention rate" },
-  { value: "180+", label: "Engineers & certified specialists" },
-  { value: "24/7", label: "Global support & delivery" },
+export const POST_LAUNCH = [
+  {
+    title: "Continuous Monitoring",
+    description:
+      "Real-time uptime tracking, server health checks, and proactive incident response via SupportPRO.",
+  },
+  {
+    title: "Ongoing Optimization",
+    description:
+      "Performance tuning, cloud cost optimization, and iterative feature enhancements as you grow.",
+  },
+  {
+    title: "Dedicated Support",
+    description:
+      "Direct access to engineers across US and India time zones for seamless collaboration.",
+  },
 ] as const;
 
-export const FOOTER_COLS = [
+export const SOLUTIONS = [
   {
-    heading: "Services",
-    links: [
-      { label: "Web & Mobile Apps", href: "#services" },
-      { label: "Dedicated Teams", href: "#services" },
-      { label: "Cloud & Server Support", href: "#services" },
-    ],
+    tag: "iScripts",
+    title: "Marketplace & Multi-Vendor Platforms",
+    description:
+      "Turnkey shopping carts, recurring billing, and multi-vendor marketplace software trusted by entrepreneurs worldwide.",
   },
   {
-    heading: "Solutions",
-    links: [
-      { label: "Marketplaces", href: "#solutions" },
-      { label: "Whitelabel SaaS", href: "#solutions" },
-      { label: "Startup Consulting", href: "#solutions" },
-    ],
+    tag: "SupportPRO",
+    title: "24/7 Web Hosting & Server Management",
+    description:
+      "Outsourced technical support, cloud operations, and server administration for hosting providers and SaaS teams.",
   },
   {
-    heading: "Contact",
-    links: [
-      { label: "Deerfield, IL · (312) 423-6728", href: "tel:+13124236728" },
-      { label: "Kochi, India · +91-484-2973123", href: "tel:+914842973123" },
-      { label: "info@armia.com", href: "mailto:info@armia.com" },
-    ],
+    tag: "Eatyn",
+    title: "Mobility, Logistics & On-Demand",
+    description:
+      "White-label ordering, dispatch, and delivery apps engineered for food tech, logistics, and fintech startups.",
   },
+] as const;
+
+export const OFFICES = {
+  usa: {
+    name: "USA Office",
+    company: "Armia Systems Inc.",
+    address: "1020 Milwaukee Ave, #245, Deerfield, IL 60015",
+    phone: "(312) 423-6728",
+    phoneHref: "tel:+13124236728",
+  },
+  india: {
+    name: "India Office",
+    company: "Armia Systems Pvt Ltd",
+    address: "Wing-1, 3rd Floor, Jyothirmaya Bldg, Infopark Phase II, Kochi 682303",
+    phone: "+91-484-2973123",
+    phoneHref: "tel:+914842973123",
+  },
+  email: "info@armia.com",
+} as const;
+
+export const FOOTER_NAV = [
+  { label: "Home", href: "#top" },
+  { label: "Who We Are", href: "#who-we-are" },
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#how-it-works" },
+  { label: "Solutions", href: "#solutions" },
+  { label: "Contact", href: "#footer" },
 ] as const;
