@@ -1,4 +1,4 @@
-import { ServerStack } from "@/components/ServerStack";
+import { TrustField } from "@/components/TrustField";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -39,7 +39,7 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <ServerStack />
+      <TrustField />
 
       <div id="top" className="relative z-10">
         {/* HERO */}
