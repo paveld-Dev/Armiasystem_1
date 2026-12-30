@@ -75,9 +75,9 @@ export function HeroPulsePanel() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-full w-full flex-col justify-between bg-[#0e0a07] p-3 md:p-4"
+      className="flex h-full w-full flex-col justify-between bg-[#0e0a07] p-2.5 md:p-3"
     >
-      <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+      <div className="flex items-center justify-between border-b border-white/10 pb-1">
         <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#ff6400] md:text-[11px]">
           Delivery telemetry
         </span>
@@ -88,24 +88,24 @@ export function HeroPulsePanel() {
       </div>
 
       {/* Sparkline card */}
-      <div className="mt-2 border border-white/10 bg-[#0a0a0a]/80 p-2">
+      <div className="mt-1.5 border border-white/10 bg-[#0a0a0a]/80 p-2">
         <div className="mb-0.5 flex items-center justify-between font-mono text-[10px] text-[#d6cac0]">
           <span>Platform velocity</span>
           <span className="text-[#ffc288]">Active</span>
         </div>
-        <canvas ref={sparkRef} className="h-[52px] w-full md:h-[72px]" />
+        <canvas ref={sparkRef} className="h-[42px] w-full md:h-[58px]" />
       </div>
 
       {/* Bottom 2-col micro bento */}
-      <div className="mt-2 grid flex-1 grid-cols-2 gap-2">
+      <div className="mt-1.5 grid flex-1 grid-cols-2 gap-2">
         <div className="flex flex-col justify-between border border-white/10 bg-[#0a0a0a]/80 p-2">
           <div className="font-mono text-[10px] text-[#d6cac0]">Squad coverage</div>
-          <SquadCoverageStage className="h-[52px] md:h-[72px]" />
+          <SquadCoverageStage className="h-[44px] md:h-[62px]" />
         </div>
 
         <div className="flex flex-col justify-between border border-white/10 bg-[#0a0a0a]/80 p-2">
           <div className="font-mono text-[10px] text-[#d6cac0]">Core stacks</div>
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             {[
               { label: "Web & SaaS", w: "88%" },
               { label: "Mobile Apps", w: "76%" },

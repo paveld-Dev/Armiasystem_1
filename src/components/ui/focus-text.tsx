@@ -183,12 +183,12 @@ export default function FocusText({
       }
       style={
         inlineHero
-          ? { fontSize: "clamp(40px, 6.2vw, 84px)", ...(textColor ? { color: textColor } : {}) }
+          ? { fontSize: "clamp(36px, 4.8vw, 72px)", ...(textColor ? { color: textColor } : {}) }
           : { fontSize: `clamp(2rem, ${fontSize}vw, 8rem)`, ...(textColor ? { color: textColor } : {}) }
       }
     >
       {lines.map((words, lineIndex) => (
-        <span key={`line-${lineIndex}`} className="block">
+        <span key={`line-${lineIndex}`} className={inlineHero ? "block md:whitespace-nowrap" : "block"}>
           {words.map((word, wordIndex) => (
             <span key={`line-${lineIndex}-word-${wordIndex}`}>
               <span className="inline-block whitespace-nowrap">
