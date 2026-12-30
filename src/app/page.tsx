@@ -1,5 +1,9 @@
-// PlanetCanvas kept for later reuse; not mounted.
-import { SplineStage } from "@/components/SplineStage";
+// PlanetCanvas & VolumetricStage kept for later reuse; not mounted.
+import { FlipWords } from "@/components/FlipWords";
+import { HeroPulseGrid } from "@/components/HeroPulseGrid";
+import { HeroPulsePanel } from "@/components/HeroPulsePanel";
+import { LaptopMockupCard } from "@/components/LaptopMockupCard";
+import FocusText from "@/components/ui/focus-text";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icons";
@@ -24,10 +28,11 @@ export default function HomePage() {
 
       <div id="top" className="relative z-10">
         {/* HERO */}
-        <header className="relative flex min-h-screen flex-col justify-between bg-[#0e0a07] arch-grid-dark">
+        <header className="relative flex min-h-screen flex-col justify-between bg-[#0e0a07] arch-grid-dark overflow-hidden">
+          <HeroPulseGrid />
           <nav
             aria-label="Primary"
-            className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-6 py-6 md:px-12"
+            className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-6 py-6 md:px-12"
           >
             <a
               href="#top"
@@ -53,13 +58,23 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-6 py-12 md:px-12 lg:grid-cols-12">
+          <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-12 px-6 py-8 md:px-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal delay={60}>
-                <div className="mono-tag mb-4 text-[#ff6400]">[01] ARMIA SYSTEMS_</div>
-                <h1 className="max-w-[14ch] text-[clamp(40px,6.2vw,84px)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#f7ede4]">
-                  Engineering Growth, Not Complexity.
-                </h1>
+                <FocusText
+                  inlineHero
+                  text={"Engineering Growth,\nNot Complexity."}
+                  revealDuration={1.4}
+                  characterStagger={0.03}
+                  blurAmount={14}
+                  showReplayButton={false}
+                />
+              </Reveal>
+
+              <Reveal delay={110}>
+                <p className="mt-5 text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
+                  <FlipWords />
+                </p>
               </Reveal>
 
               <Reveal delay={160}>
@@ -89,11 +104,13 @@ export default function HomePage() {
             </div>
 
             <Reveal delay={220} className="flex justify-center lg:col-span-5">
-              <SplineStage />
+              <LaptopMockupCard variant="titanium">
+                <HeroPulsePanel />
+              </LaptopMockupCard>
             </Reveal>
           </div>
 
-          <Reveal delay={340} className="border-t border-white/15 bg-[#0a0a0a]/75">
+          <Reveal delay={340} className="relative z-10 border-t border-white/15 bg-[#0a0a0a]/75">
             <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-4 px-6 py-5 md:flex-row md:gap-8 md:px-12">
               <span className="mono-tag whitespace-nowrap text-[#9e9289] [text-shadow:0_1px_12px_rgba(0,0,0,0.85)]">
                 Awards &amp; recognition
@@ -126,7 +143,6 @@ export default function HomePage() {
           <div className="sticky top-0 z-10 w-full bg-[#f6f1e7]/90 backdrop-blur-sm">
             <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-16 md:px-12 md:pb-10 md:pt-24">
               <Reveal>
-                <div className="mono-tag mb-4 text-[#0a0a0a]/70">[02] WHO WE ARE_</div>
                 <h2 className="scroll-slide-left max-w-[20ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                   We build software systems that let teams scale faster.
                 </h2>
@@ -194,7 +210,6 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-[1440px] px-6 md:px-12">
             <Reveal>
-              <div className="mono-tag mb-4 text-[#ff6400]">[03] WHAT WE OFFER_</div>
               <h2 className="max-w-[18ch] text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                 The services that power digital products.
               </h2>
@@ -282,12 +297,8 @@ export default function HomePage() {
           className="dwell-section bg-[#f6f1e7]/72 text-[#0a0a0a] arch-grid-light backdrop-blur-[2px]"
         >
           <div className="dwell-sticky mx-auto max-w-[1440px] px-6 py-20 md:px-12 md:py-28">
-            <div className="grid gap-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <div className="mono-tag text-[#0a0a0a]/70">[04] HOW IT WORKS_</div>
-              </div>
-              <div className="md:col-span-8">
-                <Reveal>
+            <div>
+              <Reveal>
                   <h2 className="text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                     Lightning-quick execution.
                   </h2>
@@ -295,7 +306,6 @@ export default function HomePage() {
                     From discovery call to production launch with transparent weekly sprints.
                   </p>
                 </Reveal>
-              </div>
             </div>
 
             <div className="relative mt-16 grid grid-cols-1 items-stretch sm:grid-cols-2 lg:grid-cols-4">
@@ -364,7 +374,6 @@ export default function HomePage() {
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <div className="mono-tag mb-3 text-[#0a0a0a]/70">[05] SOLUTIONS &amp; PRODUCTS_</div>
                   <h2 className="text-[clamp(30px,5vw,58px)] font-black uppercase leading-[0.98] tracking-[-0.03em]">
                     Platforms &amp; Divisions.
                   </h2>
@@ -373,7 +382,7 @@ export default function HomePage() {
                   href="https://www.armia.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="mono-tag inline-flex items-center gap-2 font-bold hover:text-[#ff6400]"
+                  className="mono-tag inline-flex min-h-[28px] items-center gap-2 py-1 font-bold hover:text-[#ff6400]"
                 >
                   Visit armia.com
                   <span className="inline-block h-2.5 w-2.5 bg-[#ff6400]" />
@@ -393,7 +402,7 @@ export default function HomePage() {
                           className="clip-reveal-img h-full w-full object-cover transition-transform duration-500 md:group-hover:scale-[1.03]"
                         />
                       </div>
-                      <div className="mono-tag mb-4 text-[#ff6400]">{sol.tag}</div>
+                      <div className="mono-tag mb-4 font-bold text-[#9e3800]">{sol.tag}</div>
                       <h3 className="text-[22px] font-black uppercase leading-[1.15] tracking-[-0.02em]">
                         {sol.title}
                       </h3>
@@ -417,7 +426,6 @@ export default function HomePage() {
             {/* Top row: newsletter + contact */}
             <div className="grid gap-12 border-b border-[#0a0a0a]/15 pb-14 md:grid-cols-12">
               <div className="md:col-span-4">
-                <div className="mono-tag mb-4 text-[#0a0a0a]/85">[13] FOOTER_</div>
                 <img src="/logo.svg" alt="Armia Systems Inc." className="mb-4 h-12 w-auto" />
                 <h3 className="text-[22px] font-black uppercase tracking-[-0.02em]">
                   Start a Conversation
@@ -436,7 +444,7 @@ export default function HomePage() {
                     <div className="mt-1 text-[14px] text-[#0a0a0a]/85">{OFFICES.usa.address}</div>
                     <a
                       href={OFFICES.usa.phoneHref}
-                      className="mt-2 inline-block text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
+                      className="mt-1 inline-flex min-h-[28px] items-center py-1 text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
                     >
                       {OFFICES.usa.phone}
                     </a>
@@ -450,7 +458,7 @@ export default function HomePage() {
                     </div>
                     <a
                       href={OFFICES.india.phoneHref}
-                      className="mt-2 inline-block text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
+                      className="mt-1 inline-flex min-h-[28px] items-center py-1 text-[14px] font-bold text-[#0a0a0a] hover:text-[#d94e00]"
                     >
                       {OFFICES.india.phone}
                     </a>

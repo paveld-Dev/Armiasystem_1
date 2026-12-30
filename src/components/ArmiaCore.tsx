@@ -6,7 +6,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { GammaCorrectionShader } from "three/examples/jsm/shaders/GammaCorrectionShader.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
 /**
  * Armia Core: a glowing geodesic core that stands for the engineering platform.
@@ -227,7 +227,7 @@ export function ArmiaCore() {
         CONFIG.bloomThreshold
       )
     );
-    composer.addPass(new ShaderPass(GammaCorrectionShader));
+    composer.addPass(new OutputPass());
 
     // Shared pixel scale so point sizes stay consistent across screen sizes.
     const pxScale = { value: (height * dpr) / 900 };

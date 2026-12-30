@@ -6,7 +6,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { GammaCorrectionShader } from "three/examples/jsm/shaders/GammaCorrectionShader.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CopyShader } from "three/examples/jsm/shaders/CopyShader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -162,10 +162,10 @@ export function PlanetCanvas() {
     let height = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const renderer = new THREE.WebGL1Renderer({ canvas, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
-    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.VSMShadowMap;
 
@@ -204,7 +204,7 @@ export function PlanetCanvas() {
     torusComposer.setPixelRatio(dpr);
     torusComposer.setSize(width, height);
     torusComposer.addPass(new RenderPass(scene, camera));
-    torusComposer.addPass(new ShaderPass(GammaCorrectionShader));
+    torusComposer.addPass(new OutputPass());
     torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), 0.22, 0.2, 0));
     torusComposer.addPass(new ShaderPass(CopyShader));
 
@@ -214,7 +214,7 @@ export function PlanetCanvas() {
     bloomComposer.setSize(width, height);
     bloomComposer.addPass(new RenderPass(scene, camera));
     bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), 0.5, 0.6, 0));
-    bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
+    bloomComposer.addPass(new OutputPass());
 
     const emptyHaloTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
     emptyHaloTex.needsUpdate = true;
