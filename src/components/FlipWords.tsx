@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const WORDS = ["web apps", "mobile apps", "cloud platforms", "dedicated teams"] as const;
 
-export function FlipWords() {
+export function FlipWords({ accentColor = "#ff6400" }: { accentColor?: string }) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
@@ -56,7 +56,8 @@ export function FlipWords() {
         We build{" "}
         <span
           key={currentWord}
-          className="flip-word-enter inline-block min-w-[15ch] font-semibold text-[#ff6400]"
+          className="flip-word-enter inline-block min-w-[15ch] font-semibold"
+          style={{ color: accentColor }}
         >
           {currentWord}
         </span>

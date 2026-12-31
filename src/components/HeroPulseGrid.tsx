@@ -1,51 +1,56 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
-/**
- * HeroPulseGrid: lightweight Canvas 2D animated grid inspired by the
- * Pulse Analytics hero, adapted to Armia Systems' warm #0e0a07 / #ff6400 palette.
- * Grid lines (40px spacing) drift smoothly upward at ~0.3px/frame with
- * subtle warm #ff6400 intersection pulses and a radial fade-out scrim.
- */
+type HeroPulseGridProps = {
+  targetRef?: RefObject<HTMLElement | null>;
+  scrimPosition?: string;
+};
 
-export function HeroPulseGrid() {
+export function HeroPulseGrid({
+  targetRef,
+  scrimPosition = "50% 48%",
+}: HeroPulseGridProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const hero = canvas.closest("header");
-    if (!hero) return;
+
+    const host =
+      targetRef?.current ??
+      canvas.closest("header, section") ??
+      canvas.parentElement;
+    if (!host) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = hero.clientWidth || window.innerWidth;
-    let height = hero.clientHeight || window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReduced = mediaQuery.matches;
+
     const spacing = 40;
+    let width = Math.max(host.clientWidth || window.innerWidth, 1);
+    let height = Math.max(host.clientHeight || window.innerHeight, 1);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let offsetY = 0;
 
     const resize = () => {
-      width = hero.clientWidth || window.innerWidth;
-      height = hero.clientHeight || window.innerHeight;
+      width = Math.max(host.clientWidth || window.innerWidth, 1);
+      height = Math.max(host.clientHeight || window.innerHeight, 1);
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
 
     const draw = (timeSec: number) => {
       ctx.clearRect(0, 0, width, height);
-
-      // Vertical & upward-drifting horizontal 1px grid lines
       ctx.lineWidth = 1;
+
       for (let x = 0; x <= width; x += spacing) {
         const edgeFade = 1 - Math.abs((x / width) * 2 - 1) * 0.35;
-        ctx.strokeStyle = `rgba(255, 194, 136, ${(0.16 * edgeFade).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(255, 194, 136, ${(0.14 * edgeFade).toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(x + 0.5, 0);
         ctx.lineTo(x + 0.5, height);
@@ -54,48 +59,45 @@ export function HeroPulseGrid() {
 
       for (let y = -offsetY; y <= height; y += spacing) {
         if (y < 0) continue;
-        const vFade = 1 - (y / height) * 0.7;
-        ctx.strokeStyle = `rgba(255, 194, 136, ${(0.18 * vFade).toFixed(3)})`;
+        const vFade = 1 - (y / height) * 0.72;
+        ctx.strokeStyle = `rgba(255, 194, 136, ${(0.16 * vFade).toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(0, y + 0.5);
         ctx.lineTo(width, y + 0.5);
         ctx.stroke();
       }
 
-      // Warm #ff6400 intersection pulses
-      if (!prefersReduced) {
-        for (let x = spacing * 2; x < width; x += spacing * 2) {
-          for (let y = -offsetY + spacing * 2; y < height * 0.88; y += spacing * 2) {
-            if (y < 0) continue;
-            const wave = Math.sin(timeSec * 1.6 + x * 0.014 + y * 0.014);
-            if (wave > 0.5) {
-              const a = ((wave - 0.5) / 0.5) * 0.7 * (1 - y / height);
-              ctx.fillStyle = `rgba(255, 100, 0, ${a.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(x + 0.5, y + 0.5, 2.4, 0, Math.PI * 2);
-              ctx.fill();
-            }
+      if (prefersReduced) return;
+
+      const step = spacing * 2;
+      for (let x = step; x < width; x += step) {
+        for (let y = -offsetY + step; y < height * 0.88; y += step) {
+          if (y < 0) continue;
+          const worldY = y + offsetY;
+          const wave = Math.sin(timeSec * 1.5 + x * 0.014 + worldY * 0.014);
+          if (wave > 0.55) {
+            const alpha = ((wave - 0.55) / 0.45) * 0.65 * (1 - y / height);
+            ctx.fillStyle = `rgba(255, 100, 0, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x + 0.5, y + 0.5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }
     };
 
-    if (prefersReduced) {
-      draw(0);
-      const roReduced = new ResizeObserver(() => {
-        resize();
-        draw(0);
-      });
-      roReduced.observe(hero);
-      return () => roReduced.disconnect();
-    }
+    resize();
+    draw(0);
 
     let inView = true;
     let tabVisible = document.visibilityState === "visible";
     let rafId = 0;
 
-    const ro = new ResizeObserver(() => resize());
-    ro.observe(hero);
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (prefersReduced) draw(0);
+    });
+    ro.observe(host);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -103,17 +105,23 @@ export function HeroPulseGrid() {
       },
       { threshold: 0.05 }
     );
-    io.observe(hero);
+    io.observe(host);
 
     const onVisChange = () => {
       tabVisible = document.visibilityState === "visible";
     };
     document.addEventListener("visibilitychange", onVisChange);
 
+    const onMotionChange = () => {
+      prefersReduced = mediaQuery.matches;
+      if (prefersReduced) draw(0);
+    };
+    mediaQuery.addEventListener("change", onMotionChange);
+
     const start = performance.now();
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      if (!inView || !tabVisible) return;
+      if (prefersReduced || !inView || !tabVisible) return;
       offsetY = (offsetY + 0.3) % spacing;
       draw((now - start) * 0.001);
     };
@@ -124,8 +132,9 @@ export function HeroPulseGrid() {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisChange);
+      mediaQuery.removeEventListener("change", onMotionChange);
     };
-  }, []);
+  }, [targetRef]);
 
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -134,8 +143,7 @@ export function HeroPulseGrid() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle at 24% 48%, rgba(14,10,7,0.72) 0%, rgba(14,10,7,0.35) 52%, rgba(14,10,7,0.12) 100%)",
+          background: `radial-gradient(circle at ${scrimPosition}, rgba(14,10,7,0.84) 0%, rgba(14,10,7,0.44) 56%, rgba(14,10,7,0.16) 100%)`,
         }}
       />
     </div>

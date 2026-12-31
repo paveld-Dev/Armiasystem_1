@@ -487,6 +487,7 @@ const VignetteRGBShiftShader = {
     shiftAmount: { value: 0.004 },
     vignetteRadius: { value: 0.35 },
     vignetteSoftness: { value: 0.45 },
+    uBgColor: { value: new THREE.Color("#080706") },
   },
   vertexShader: `
     varying vec2 vUv;
@@ -500,6 +501,7 @@ const VignetteRGBShiftShader = {
     uniform float shiftAmount;
     uniform float vignetteRadius;
     uniform float vignetteSoftness;
+    uniform vec3 uBgColor;
     varying vec2 vUv;
 
     void main() {
@@ -511,7 +513,7 @@ const VignetteRGBShiftShader = {
       float r = texture2D(tDiffuse, vUv + shift).r;
       float g = texture2D(tDiffuse, vUv).g;
       float b = texture2D(tDiffuse, vUv - shift).b;
-      gl_FragColor = vec4(vec3(r, g, b) * (1.0 - vignetteFactor * 0.7), 1.0);
+      gl_FragColor = vec4(mix(vec3(r, g, b), uBgColor, vignetteFactor * 0.65), 1.0);
     }
   `,
 };
@@ -533,6 +535,8 @@ const overrideVertexShader = (vertexShader: string) =>
       uniform float     uAmplitude;
       uniform float     uJitter;
       uniform float     uMaxHeight;
+      uniform vec2      uPointerXZ;
+      uniform float     uPointerActive;
 
       vec2 hash2( vec2 p ) {
         p = vec2(
@@ -546,7 +550,9 @@ const overrideVertexShader = (vertexShader: string) =>
       "#include <begin_vertex>",
       `#include <begin_vertex>
       vHeight = 0.0;
-      vTextZoneMask = mix( 0.16, 1.0, smoothstep( 1.8, 5.2, length( aOffset * vec2( 0.72, 1.0 ) ) ) );
+      float centerMask = mix( 0.16, 1.0, smoothstep( 1.8, 5.2, length( aOffset * vec2( 0.72, 1.0 ) ) ) );
+      float topCornerMask = 1.0 - 0.65 * smoothstep( -0.5, -6.0, aOffset.y ) * smoothstep( 1.5, 6.5, abs( aOffset.x ) );
+      vTextZoneMask = centerMask * topCornerMask;
       if ( position.y > 0.0 ) {
         vec2 worldXZ = aOffset + hash2( aOffset ) * uJitter;
         float waveHeight  = 0.0;
@@ -570,7 +576,11 @@ const overrideVertexShader = (vertexShader: string) =>
 
         waveHeight /= max( totalWeight, 1.0 );
 
-        float displacement = clamp( waveHeight * uAmplitude * vTextZoneMask, -uMaxHeight, uMaxHeight );
+        vec2 pDiff = aOffset - uPointerXZ;
+        float distSq = dot( pDiff, pDiff );
+        float influence = max( 0.0, 1.0 - distSq / 3.2 ) * uPointerActive;
+
+        float displacement = clamp( ( waveHeight * uAmplitude + influence * 0.35 ) * vTextZoneMask, -uMaxHeight, uMaxHeight );
         transformed.y += displacement;
         vHeight = displacement;
       }`,
@@ -634,7 +644,9 @@ function createPerspectiveScene(
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new ShaderPass(VignetteRGBShiftShader));
+  const vignettePass = new ShaderPass(VignetteRGBShiftShader);
+  vignettePass.uniforms.uBgColor.value.set(backgroundColor);
+  composer.addPass(vignettePass);
   composer.addPass(new OutputPass());
   composer.setSize(width, height);
   composer.setPixelRatio(pixelRatio);
@@ -656,6 +668,14 @@ function createPerspectiveScene(
   const rimLight = new THREE.DirectionalLight(waveColor, 1.2);
   rimLight.position.set(12, 4, 10);
   scene.add(rimLight);
+
+  const cursorSpotlight = new THREE.PointLight("#ff6400", 14, 9, 2);
+  cursorSpotlight.position.set(0, 1.6, 0);
+  scene.add(cursorSpotlight);
+  const pointerWorld = new THREE.Vector3(0, 1.6, 0);
+  const targetWorld = new THREE.Vector3(0, 1.6, 0);
+  const pointerUniform = { value: new THREE.Vector2(0, 0) };
+  const pointerActiveUniform = { value: 0 };
 
   const bounds = gridSize * (CUBE_WIDTH + gap);
   const maxHeight = amplitude;
@@ -703,6 +723,8 @@ function createPerspectiveScene(
     uAmplitude: { value: amplitude },
     uJitter: { value: PERSPECTIVE_WAVE.jitter },
     uMaxHeight: { value: maxHeight },
+    uPointerXZ: pointerUniform,
+    uPointerActive: pointerActiveUniform,
   });
 
   const count = gridSize * gridSize;
@@ -829,6 +851,14 @@ function createPerspectiveScene(
       lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.04;
       updateCamera(lerpedMouse.x, lerpedMouse.y);
 
+      if (!isTouchDevice) {
+        targetWorld.set(mouse.x * 4.2, 1.6, -mouse.y * 2.4);
+        pointerWorld.lerp(targetWorld, 1 - Math.exp(-delta * 6));
+        cursorSpotlight.position.copy(pointerWorld);
+        pointerUniform.value.set(pointerWorld.x, pointerWorld.z);
+        pointerActiveUniform.value = 1;
+      }
+
       const expiry = PERSPECTIVE_WAVE.fadeTime * 4;
       for (let i = trail.length - 1; i >= 0; i--) {
         trail[i].age += delta;
@@ -889,8 +919,8 @@ function createPerspectiveScene(
 
 function PerspectiveCubes({
   className,
-  gridSize = 44,
-  gap = 0.08,
+  gridSize = 39,
+  gap = 0.18,
   baseColor = "#2a2a30",
   waveColor = "#ff6a2b",
   backgroundColor = "#0b0b0d",

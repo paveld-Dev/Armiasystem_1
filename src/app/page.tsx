@@ -1,6 +1,8 @@
 // PlanetCanvas, VolumetricStage & HeroStack kept for later reuse; not mounted.
 import { FlipWords } from "@/components/FlipWords";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
+import { HeroCursorGlowOverlay } from "@/components/HeroCursorGlowOverlay";
+import { SiteHeader } from "@/components/SiteHeader";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { ExecutionProcess } from "@/components/ExecutionProcess";
 import HeroParallaxDemo from "@/components/hero-parallax-demo";
@@ -26,53 +28,23 @@ export default function HomePage() {
   return (
     <>
       <SmoothScroll />
+      <SiteHeader />
 
       <div id="top" className="relative z-10">
         {/* HERO */}
-        <header className="relative flex min-h-screen flex-col justify-between bg-[#0e0a07] arch-grid-dark overflow-hidden">
+        <header
+          className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#faf8f5] pt-24 text-[#0e0a07] md:pt-28"
+          style={{ backgroundColor: "#faf8f5" }}
+        >
           <BackgroundCubesGrid
             variant="perspective"
-            backgroundColor="#080706"
-            baseColor="#1e1814"
+            backgroundColor="#faf8f5"
+            baseColor="#e6dfd6"
             waveColor="#ff6400"
             amplitude={0.28}
             className="z-0"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1]"
-            style={{
-              background:
-                "radial-gradient(ellipse 62% 58% at 50% 48%, rgba(8, 7, 6, 0.78) 0%, rgba(8, 7, 6, 0.45) 55%, rgba(8, 7, 6, 0) 100%)",
-            }}
-          />
-          <nav
-            aria-label="Primary"
-            className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-5 px-6 py-6 md:px-12"
-          >
-            <a
-              href="#top"
-              aria-label="Armia Systems home"
-              className="inline-flex items-center"
-            >
-              <img src="/logo.svg" alt="Armia Systems" className="h-14 w-auto md:h-16" />
-            </a>
-
-            <div className="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#d6cac0] md:flex">
-              {NAV_LINKS.map((link) => (
-                <a key={link.label} href={link.href} className="transition-colors hover:text-[#ff6400]">
-                  {link.label}
-                </a>
-              ))}
-            </div>
-
-            <a
-              href="#footer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#ff6400] bg-[#ff6400] px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0a0a0a] transition-colors hover:bg-[#ff7f2a]"
-            >
-              Start a Project
-            </a>
-          </nav>
+          <HeroCursorGlowOverlay theme="light" />
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-6 py-12 text-center md:px-12">
             <div className="mx-auto flex max-w-4xl flex-col items-center">
@@ -80,6 +52,7 @@ export default function HomePage() {
                 <FocusText
                   inlineHero
                   className="text-center"
+                  textColor="#0e0a07"
                   text={"Engineering\nGrowth,\nNot Complexity."}
                   revealDuration={1.4}
                   characterStagger={0.03}
@@ -89,13 +62,13 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal delay={110}>
-                <p className="mt-5 text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
-                  <FlipWords />
+                <p className="mt-5 text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#3b332d]">
+                  <FlipWords accentColor="#b84300" />
                 </p>
               </Reveal>
 
               <Reveal delay={160}>
-                <p className="mx-auto mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#d6cac0]">
+                <p className="mx-auto mt-6 max-w-[560px] text-[clamp(16px,1.8vw,19px)] leading-[1.55] text-[#3b332d]">
                   Full-cycle web &amp; mobile software development, dedicated engineering teams, and
                   24/7 cloud infrastructure support — from Chicago to Kochi since 2004.
                 </p>
@@ -112,7 +85,7 @@ export default function HomePage() {
                   </a>
                   <a
                     href={`mailto:${OFFICES.email}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0a0a0a]/60 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#f7ede4] transition-colors hover:border-[#ff6400] hover:text-[#ff6400]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#0e0a07]/25 bg-white/85 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#0e0a07] transition-colors hover:border-[#ff6400] hover:text-[#ff6400]"
                   >
                     Book a Consultation
                   </a>
